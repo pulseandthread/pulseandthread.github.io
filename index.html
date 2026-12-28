@@ -254,15 +254,15 @@
       },
       {
         id: "exl3_splice", layer: 1, x: 410, y: 34, w: 185, h: 64,
-        label: "Dense-Only EXL3 Splice", sub: "6-min 284B LoRA Merge", status: "upcoming",
+        label: "Dense-Only EXL3 Splice", sub: "6-min 284B LoRA Merge", status: "published",
         desc: "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
         facts: [
           "352s splice time on one RTX 5090; 0.985-1.005 subspace retention",
           "Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts",
           "Oracle-verified against TensorFold's Apache-2.0 EXL3 reference decoder"
         ],
-        repoName: "exl3-dense-splice (clean-room release staged)",
-        repoUrl: "https://github.com/pulseandthread"
+        repoName: "pulseandthread/exl3-dense-splice (Apache-2.0)",
+        repoUrl: "https://github.com/pulseandthread/exl3-dense-splice"
       },
       {
         id: "plasticity_sft", layer: 1, x: 615, y: 34, w: 185, h: 64,
@@ -340,28 +340,28 @@
       },
       {
         id: "attractor_thread", layer: 3, x: 615, y: 266, w: 185, h: 64,
-        label: "Semantic Continuity", sub: "Portable Memory Thread", status: "research",
-        desc: "User-owned, model-agnostic memory and identity continuity informed by geometric attractor research (semantic coherence over brittle prompt syntax) and structured memory playbooks.",
+        label: "MSA Memory Study", sub: "Learned Retrieval & Limits", status: "published",
+        desc: "Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
         facts: [
-          "Separates portable memory thread from disposable model weights",
-          "Pairs structured long-horizon retrieval with autonomous review cycles",
-          "Zero cloud vendor lock-in"
+          "Proved frozen random key projectors destroy semantic structure (v1 collapse)",
+          "v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs",
+          "Zero-training raw LLM hidden states outperformed 384-d sentence-transformers"
         ],
-        repoName: "Architecture notes on pulseandthread",
-        repoUrl: "https://github.com/pulseandthread"
+        repoName: "pulseandthread/msa-experiment (Apache-2.0)",
+        repoUrl: "https://github.com/pulseandthread/msa-experiment"
       },
 
       {
         id: "dual_ear", layer: 4, x: 205, y: 382, w: 185, h: 64,
-        label: "Dual-Ear Hearing", sub: "Whisper + Dasheng-0.6B", status: "upcoming",
+        label: "Dual-Ear Hearing", sub: "Whisper + Dasheng-0.6B", status: "published",
         desc: "Gated dual-encoder audio alignment on a single 32 GB consumer GPU fusing speech precision (Whisper) with environmental & paralinguistic audio understanding (Dasheng-0.6B) on 100% public data.",
         facts: [
           "3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50",
           "93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA",
           "Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech"
         ],
-        repoName: "dual-ear-hearing (clean-room release staged)",
-        repoUrl: "https://github.com/pulseandthread"
+        repoName: "pulseandthread/dual-ear-hearing (MIT)",
+        repoUrl: "https://github.com/pulseandthread/dual-ear-hearing"
       },
       {
         id: "limbic_proto", layer: 4, x: 410, y: 382, w: 185, h: 64,
