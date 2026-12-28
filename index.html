@@ -4,6 +4,127 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pulse &amp; Thread — Open Architecture for Continuous Digital Minds</title>
+  <meta name="description" content="Pulse &amp; Thread: Independent European open-source research on local-first AI — interpretability (subtext-ui), reversible continual learning (living-learner), 284B EXL3 LoRA splicing (exl3-dense-splice), and dual-ear situational hearing (dual-ear-hearing)." />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable architecture spec" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "Pulse & Thread",
+  "url": "https://pulseandthread.github.io",
+  "sameAs": [
+    "https://github.com/pulseandthread"
+  ],
+  "description": "Independent European open-source research on local-first infrastructure for continuous digital minds: interpretability, reversible continual learning, dense-only EXL3 LoRA splicing, mid-layer steering, and dual-ear situational audio.",
+  "hasPart": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "GLM-5.3 LoRA + EXL3",
+      "description": "Tested attention-only LoRA recipe for GLM-5.3-Flash on a single node, paired with a byte-exact merge into EXL3 so adapted weights serve at full native speed without runtime LoRA overhead.",
+      "codeRepository": "https://github.com/pulseandthread/glm53-flash-lora",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Dense-Only EXL3 Splice",
+      "description": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
+      "codeRepository": "https://github.com/pulseandthread/exl3-dense-splice",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Plasticity Modular SFT",
+      "description": "Model-agnostic modular corpus architecture (coding/tools anchor, high-range non-HR voice, swappable frontier-ML knowledge, long-context anti-drift windows) evaluated with strict 16k+ context gates.",
+      "codeRepository": "https://github.com/pulseandthread/glm53-flash-lora",
+      "creativeWorkStatus": "ACTIVE RESEARCH"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "subtext-ui (J-Lens)",
+      "description": "Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
+      "codeRepository": "https://github.com/pulseandthread/subtext-ui",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Mid-Layer Steering",
+      "description": "Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), exploring orthogonal valence, register, and refusal directions.",
+      "codeRepository": "https://github.com/pulseandthread/atlas",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "LoReFT Interventions",
+      "description": "Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights to surgically redirect RLHF reflexes without destructive abliteration or IQ loss.",
+      "codeRepository": "https://github.com/pulseandthread",
+      "creativeWorkStatus": "ACTIVE RESEARCH"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Living Weights v1",
+      "description": "CPU-trained removable rank-32 sidecar applied before final norm: teaches a frozen served model novel facts while preserving exact base rollback when the file is removed.",
+      "codeRepository": "https://github.com/pulseandthread/living-learner",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Mid-Layer Sparse KV",
+      "description": "Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
+      "codeRepository": "https://github.com/pulseandthread/living-learner",
+      "creativeWorkStatus": "ACTIVE RESEARCH"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "MSA Memory Study",
+      "description": "Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
+      "codeRepository": "https://github.com/pulseandthread/msa-experiment",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Dual-Ear Hearing",
+      "description": "Gated dual-encoder audio alignment on a single 32 GB consumer GPU fusing speech precision (Whisper) with environmental & paralinguistic audio understanding (Dasheng-0.6B) on 100% public data.",
+      "codeRepository": "https://github.com/pulseandthread/dual-ear-hearing",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Autonomic Protocol",
+      "description": "Clean-room, model-agnostic body server holding bounded, event-driven internal states with natural decay, discrete physical sensor inputs (ESP32), and pluggable reflex arcs (startle, comfort, fatigue).",
+      "codeRepository": "https://github.com/pulseandthread",
+      "creativeWorkStatus": "ACTIVE RESEARCH"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Local Vision & Edge",
+      "description": "Low-cost local vision sidecars, 360-degree panoramic JEPA exploration, and open microcontroller desk-node interfaces for real-world sensory grounding.",
+      "codeRepository": "https://github.com/pulseandthread",
+      "creativeWorkStatus": "ACTIVE RESEARCH"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Atlas / SparkGLM Fork",
+      "description": "Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+      "codeRepository": "https://github.com/pulseandthread/sparkglm",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Kolibri-1 on Spark",
+      "description": "Reproducible vLLM serving recipe and measured TTFT, decode speed, and concurrency numbers for Aleph Alpha's Kolibri-1 running locally on a single DGX Spark.",
+      "codeRepository": "https://github.com/pulseandthread/kolibri-1-dgx-spark",
+      "creativeWorkStatus": "PUBLISHED"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Open Eval & Audits",
+      "description": "Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn stance probes, long-context drift gates, and transparent negative-result writeups.",
+      "codeRepository": "https://github.com/pulseandthread/living-learner",
+      "creativeWorkStatus": "PUBLISHED"
+    }
+  ]
+}
+  </script>
   <style>
     :root[data-theme="dark"] {
       --bg: #0f1217;
@@ -127,6 +248,38 @@
       background: var(--card-elev); border: 1px solid var(--border); border-left: 3px solid var(--primary);
       border-radius: 9px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px;
     }
+
+    .index-accordion {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .index-summary {
+      cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 650; font-size: 13.5px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card); color: var(--fg);
+    }
+    .index-summary::-webkit-details-marker { display: none; }
+    .index-summary::before { content: "+ "; color: var(--primary); font-family: ui-monospace, monospace; margin-right: 4px; }
+    .index-accordion[open] .index-summary::before { content: "- "; }
+    .index-accordion[open] .index-summary { border-bottom: 1px solid var(--border); }
+    .index-body { padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+    .index-layer-title { margin: 0 0 10px; font-size: 13px; color: var(--primary); letter-spacing: 0.03em; }
+    .index-layer-sub { color: var(--muted); font-family: inherit; font-weight: 400; }
+    .index-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .index-card {
+      background: var(--card-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .index-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .index-card h3 { margin: 0; font-size: 13.5px; font-weight: 650; }
+    .index-card-sub { color: var(--muted); font-weight: 400; font-size: 12px; }
+    .index-status {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .index-card p { margin: 0; font-size: 12.5px; color: var(--fg); }
+    .index-card ul { margin: 2px 0; padding-left: 17px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .index-repo { margin-top: auto; padding-top: 4px; font-size: 12px; }
+
     footer {
       border-top: 1px solid var(--border); padding-top: 14px; font-size: 12px; color: var(--muted);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
@@ -224,9 +377,238 @@
       </aside>
     </div>
 
+    <details class="index-accordion">
+      <summary class="index-summary">
+        <span>Full Architecture Index (All 15 Modules — Semantic HTML / Crawler &amp; Reader View)</span>
+        <span class="mono" style="font-size:12px; color:var(--muted);">15 modules | also at /llms.txt</span>
+      </summary>
+      <section class="index-body" aria-label="Complete 15-module architecture specification">
+        <section class="index-layer">
+          <h2 class="index-layer-title mono">1. Cortex &amp; Adaptation <span class="index-layer-sub">— 200B+ Local MoE LoRA &amp; EXL3 Splicing</span></h2>
+          <div class="index-cards">
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>GLM-5.3 LoRA + EXL3 <span class="index-card-sub">(Tested Merge Recipe)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Tested attention-only LoRA recipe for GLM-5.3-Flash on a single node, paired with a byte-exact merge into EXL3 so adapted weights serve at full native speed without runtime LoRA overhead.</p>
+              <ul>
+                <li>Proven end-to-end LoRA-to-EXL3 merge on quantized MoE weights</li>
+                <li>Foundation for our 284B dense-only EXL3 splice pipeline</li>
+                <li>MIT open source on GitHub</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/glm53-flash-lora" target="_blank" rel="noopener">pulseandthread/glm53-flash-lora (MIT) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Dense-Only EXL3 Splice <span class="index-card-sub">(6-min 284B LoRA Merge)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.</p>
+              <ul>
+                <li>352s splice time on one RTX 5090; 0.985-1.005 subspace retention</li>
+                <li>Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts</li>
+                <li>Oracle-verified against TensorFold&#x27;s Apache-2.0 EXL3 reference decoder</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/exl3-dense-splice" target="_blank" rel="noopener">pulseandthread/exl3-dense-splice (Apache-2.0) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Plasticity Modular SFT <span class="index-card-sub">(Register-Switching Corpus)</span></h3>
+                <span class="index-status mono">ACTIVE RESEARCH</span>
+              </div>
+              <p>Model-agnostic modular corpus architecture (coding/tools anchor, high-range non-HR voice, swappable frontier-ML knowledge, long-context anti-drift windows) evaluated with strict 16k+ context gates.</p>
+              <ul>
+                <li>Demonstrates sharp coding + open philosophy + warmth in one model</li>
+                <li>SFT and demonstration only (zero DPO/punishment training)</li>
+                <li>Swappable knowledge shards isolate post-cutoff research updates</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/glm53-flash-lora" target="_blank" rel="noopener">Active research milestone (extends glm53-flash-lora) -&gt;</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="index-layer">
+          <h2 class="index-layer-title mono">2. Introspection &amp; Steering <span class="index-layer-sub">— Global Workspace &amp; Residual Hooks</span></h2>
+          <div class="index-cards">
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>subtext-ui (J-Lens) <span class="index-card-sub">(Live Global Workspace UI)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.</p>
+              <ul>
+                <li>Shows internal divergence (what mid-layers think vs. surface output)</li>
+                <li>Empirical finding: small SFT shifts L16-40 relational stance without erasing cold base priors</li>
+                <li>Apache-2.0 open source on GitHub</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/subtext-ui" target="_blank" rel="noopener">pulseandthread/subtext-ui (Apache-2.0) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Mid-Layer Steering <span class="index-card-sub">(Orthogonal Residual Hooks)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), exploring orthogonal valence, register, and refusal directions.</p>
+              <ul>
+                <li>Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3</li>
+                <li>Documented exact refusal-steering parity &amp; caveats at n=100</li>
+                <li>Zero-overhead pass-through when disabled</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/atlas" target="_blank" rel="noopener">pulseandthread/atlas (living branch) &amp; sparkglm -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>LoReFT Interventions <span class="index-card-sub">(Zero-Weight-Edit Control)</span></h3>
+                <span class="index-status mono">ACTIVE RESEARCH</span>
+              </div>
+              <p>Low-rank linear representation interventions (h &lt;- h + R^T(Wh + b - Rh)) on frozen base weights to surgically redirect RLHF reflexes without destructive abliteration or IQ loss.</p>
+              <ul>
+                <li>15x-65x fewer parameters than LoRA; &lt;2 MB per multi-layer adapter</li>
+                <li>Proved conditional refusal overwrite on 12B open weights without obliteration</li>
+                <li>Target: tiny per-request residual hook inside open serving engines</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">Active research milestone (v2 interpretability roadmap) -&gt;</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="index-layer">
+          <h2 class="index-layer-title mono">3. Thread (Continuity) <span class="index-layer-sub">— Reversible Learning &amp; Persistence</span></h2>
+          <div class="index-cards">
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Living Weights v1 <span class="index-card-sub">(Removable Rank-32 Sidecar)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>CPU-trained removable rank-32 sidecar applied before final norm: teaches a frozen served model novel facts while preserving exact base rollback when the file is removed.</p>
+              <ul>
+                <li>Invented-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed</li>
+                <li>Byte-identical upstream parity when sidecar removed</li>
+                <li>Openly documented limit: post-final-layer site cannot overrule skeptical &lt;think&gt;</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/living-learner" target="_blank" rel="noopener">pulseandthread/living-learner (MIT) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Mid-Layer Sparse KV <span class="index-card-sub">(Living Weights v2 Design)</span></h3>
+                <span class="index-status mono">ACTIVE RESEARCH</span>
+              </div>
+              <p>Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.</p>
+              <ul>
+                <li>Solves multi-sidecar cross-talk observed in dense final-site tests</li>
+                <li>Enables learned facts to participate inside chain-of-thought reasoning</li>
+                <li>Designed for per-request reversible loading with explicit consent gates</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/living-learner" target="_blank" rel="noopener">Next milestone extending pulseandthread/living-learner -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>MSA Memory Study <span class="index-card-sub">(Learned Retrieval &amp; Limits)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.</p>
+              <ul>
+                <li>Proved frozen random key projectors destroy semantic structure (v1 collapse)</li>
+                <li>v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs</li>
+                <li>Zero-training raw LLM hidden states outperformed 384-d sentence-transformers</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/msa-experiment" target="_blank" rel="noopener">pulseandthread/msa-experiment (Apache-2.0) -&gt;</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="index-layer">
+          <h2 class="index-layer-title mono">4. Pulse (Senses &amp; State) <span class="index-layer-sub">— Autonomic Loops &amp; Native Audio</span></h2>
+          <div class="index-cards">
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Dual-Ear Hearing <span class="index-card-sub">(Whisper + Dasheng-0.6B)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Gated dual-encoder audio alignment on a single 32 GB consumer GPU fusing speech precision (Whisper) with environmental &amp; paralinguistic audio understanding (Dasheng-0.6B) on 100% public data.</p>
+              <ul>
+                <li>3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50</li>
+                <li>93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA</li>
+                <li>Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/dual-ear-hearing" target="_blank" rel="noopener">pulseandthread/dual-ear-hearing (MIT) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Autonomic Protocol <span class="index-card-sub">(Involuntary State Layer)</span></h3>
+                <span class="index-status mono">ACTIVE RESEARCH</span>
+              </div>
+              <p>Clean-room, model-agnostic body server holding bounded, event-driven internal states with natural decay, discrete physical sensor inputs (ESP32), and pluggable reflex arcs (startle, comfort, fatigue).</p>
+              <ul>
+                <li>Involuntariness lives outside the model (server-held thresholds)</li>
+                <li>Event-driven updates with zero background polling cost</li>
+                <li>Configurable sensation encoding &amp; instant reset safety rails</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">Clean-room public spec in design -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Local Vision &amp; Edge <span class="index-card-sub">(Multimodal + Edge Nodes)</span></h3>
+                <span class="index-status mono">ACTIVE RESEARCH</span>
+              </div>
+              <p>Low-cost local vision sidecars, 360-degree panoramic JEPA exploration, and open microcontroller desk-node interfaces for real-world sensory grounding.</p>
+              <ul>
+                <li>Native local multimodal serving with zero cloud offload</li>
+                <li>Tracking 360-JEPA ray-aligned panoramic adaptation (&lt;10 GiB VRAM)</li>
+                <li>Board-agnostic ESP32 edge sensing</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">Active multimodal research track -&gt;</a></p>
+            </article>
+          </div>
+        </section>
+        <section class="index-layer">
+          <h2 class="index-layer-title mono">5. Local Infra &amp; Eval <span class="index-layer-sub">— Engines, Benchmarks &amp; Gates</span></h2>
+          <div class="index-cards">
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Atlas / SparkGLM Fork <span class="index-card-sub">(Custom CUDA/Rust Engine)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.</p>
+              <ul>
+                <li>15/15 token-exact parity with upstream when hooks disabled</li>
+                <li>Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache</li>
+                <li>AGPL-3.0 open source on GitHub</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/sparkglm" target="_blank" rel="noopener">pulseandthread/atlas &amp; pulseandthread/sparkglm (AGPL-3.0) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Kolibri-1 on Spark <span class="index-card-sub">(European Model Bench)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Reproducible vLLM serving recipe and measured TTFT, decode speed, and concurrency numbers for Aleph Alpha&#x27;s Kolibri-1 running locally on a single DGX Spark.</p>
+              <ul>
+                <li>Benchmarks a sovereign European open-weights model on compact hardware</li>
+                <li>Documents exact serving flags, latency, and concurrency trade-offs</li>
+                <li>MIT open source on GitHub</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/kolibri-1-dgx-spark" target="_blank" rel="noopener">pulseandthread/kolibri-1-dgx-spark (MIT) -&gt;</a></p>
+            </article>
+            <article class="index-card">
+              <div class="index-card-head">
+                <h3>Open Eval &amp; Audits <span class="index-card-sub">(Promotion Gates &amp; Probes)</span></h3>
+                <span class="index-status mono">PUBLISHED</span>
+              </div>
+              <p>Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn stance probes, long-context drift gates, and transparent negative-result writeups.</p>
+              <ul>
+                <li>Strict apples-to-apples controls (incl. null-splice controls)</li>
+                <li>Independent oracle checks against bit-exact reference decoders</li>
+                <li>Zero benchmark cherry-picking</li>
+              </ul>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/living-learner" target="_blank" rel="noopener">pulseandthread/living-learner (measurement reports) -&gt;</a></p>
+            </article>
+          </div>
+        </section>
+      </section>
+    </details>
+
     <footer>
       <span>Pulse &amp; Thread | Independent Open-Source Local AI Research (MIT / Apache-2.0 / AGPL-3.0)</span>
-      <span><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">github.com/pulseandthread</a></span>
+      <span><a href="/llms.txt">llms.txt (Machine-Readable Spec)</a> &middot; <a href="https://github.com/pulseandthread" target="_blank" rel="noopener">github.com/pulseandthread</a></span>
     </footer>
   </div>
 

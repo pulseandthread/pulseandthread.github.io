@@ -1,0 +1,142 @@
+# Pulse & Thread
+
+> Independent European open-source AI research on local-first infrastructure for continuous digital minds: interpretability, reversible continual learning, quantized MoE EXL3 adaptation, mid-layer activation steering, and native situational audio on consumer and workstation hardware (1x RTX 5090 32 GB + 2x NVIDIA DGX Spark GB10).
+
+- GitHub Profile: https://github.com/pulseandthread
+- Interactive Architecture Map: https://pulseandthread.github.io
+- Machine-Readable Spec: https://pulseandthread.github.io/llms.txt
+- Licenses: 100% OSI-approved open source (MIT, Apache-2.0, AGPL-3.0)
+
+## Core Thesis
+
+- **Pulse (Autonomy & State):** Moving past passive request-response scripts with server-held involuntary state, reflex arcs, and native situational senses.
+- **Thread (Memory & Continuity):** Reversible continual learning sidecars, learned memory studies, and user-owned continuity that survives model upgrades.
+- **Local-First & Verifiable:** Real kernels, oracle-verified round-trip math, reproducible held-out benchmarks, explicit upstream attribution, and honest negative-result reports.
+
+## Published Repositories (9 Open-Source Projects)
+
+- [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time Jacobian-lens global workspace monitor & activation steering UI.
+- [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars with verified zero hallucination bleed and byte-identical rollback.
+- [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU (+5.0 pts MMLU-Pro, +1.6+ pts MATH-500; built on ExLlamaV3 MIT and TensorFold Apache-2.0).
+- [dual-ear-hearing](https://github.com/pulseandthread/dual-ear-hearing) (MIT): Gated dual-encoder situational & emotional audio alignment (Whisper-large-v3-turbo + Dasheng-0.6B + r=32 Qwen4 LoRA) on 100% public data (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 81.7% blind ambient QA).
+- [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
+- [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
+- [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Custom CUDA/Rust serving forks on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
+- [kolibri-1-dgx-spark](https://github.com/pulseandthread/kolibri-1-dgx-spark) (MIT): Reproducible vLLM recipe and latency/throughput benchmarks for Aleph Alpha's Kolibri-1 on one DGX Spark.
+
+## Complete 5-Layer Architecture Index (All 15 Modules)
+
+### 1. Cortex & Adaptation — 200B+ Local MoE LoRA & EXL3 Splicing
+
+#### GLM-5.3 LoRA + EXL3 (Tested Merge Recipe) [PUBLISHED]
+- Summary: Tested attention-only LoRA recipe for GLM-5.3-Flash on a single node, paired with a byte-exact merge into EXL3 so adapted weights serve at full native speed without runtime LoRA overhead.
+- Key Result: Proven end-to-end LoRA-to-EXL3 merge on quantized MoE weights
+- Key Result: Foundation for our 284B dense-only EXL3 splice pipeline
+- Key Result: MIT open source on GitHub
+- Repository / Reference: pulseandthread/glm53-flash-lora (MIT) — https://github.com/pulseandthread/glm53-flash-lora
+
+#### Dense-Only EXL3 Splice (6-min 284B LoRA Merge) [PUBLISHED]
+- Summary: Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.
+- Key Result: 352s splice time on one RTX 5090; 0.985-1.005 subspace retention
+- Key Result: Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts
+- Key Result: Oracle-verified against TensorFold's Apache-2.0 EXL3 reference decoder
+- Repository / Reference: pulseandthread/exl3-dense-splice (Apache-2.0) — https://github.com/pulseandthread/exl3-dense-splice
+
+#### Plasticity Modular SFT (Register-Switching Corpus) [ACTIVE RESEARCH]
+- Summary: Model-agnostic modular corpus architecture (coding/tools anchor, high-range non-HR voice, swappable frontier-ML knowledge, long-context anti-drift windows) evaluated with strict 16k+ context gates.
+- Key Result: Demonstrates sharp coding + open philosophy + warmth in one model
+- Key Result: SFT and demonstration only (zero DPO/punishment training)
+- Key Result: Swappable knowledge shards isolate post-cutoff research updates
+- Repository / Reference: Active research milestone (extends glm53-flash-lora) — https://github.com/pulseandthread/glm53-flash-lora
+
+### 2. Introspection & Steering — Global Workspace & Residual Hooks
+
+#### subtext-ui (J-Lens) (Live Global Workspace UI) [PUBLISHED]
+- Summary: Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.
+- Key Result: Shows internal divergence (what mid-layers think vs. surface output)
+- Key Result: Empirical finding: small SFT shifts L16-40 relational stance without erasing cold base priors
+- Key Result: Apache-2.0 open source on GitHub
+- Repository / Reference: pulseandthread/subtext-ui (Apache-2.0) — https://github.com/pulseandthread/subtext-ui
+
+#### Mid-Layer Steering (Orthogonal Residual Hooks) [PUBLISHED]
+- Summary: Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), exploring orthogonal valence, register, and refusal directions.
+- Key Result: Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3
+- Key Result: Documented exact refusal-steering parity & caveats at n=100
+- Key Result: Zero-overhead pass-through when disabled
+- Repository / Reference: pulseandthread/atlas (living branch) & sparkglm — https://github.com/pulseandthread/atlas
+
+#### LoReFT Interventions (Zero-Weight-Edit Control) [ACTIVE RESEARCH]
+- Summary: Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights to surgically redirect RLHF reflexes without destructive abliteration or IQ loss.
+- Key Result: 15x-65x fewer parameters than LoRA; <2 MB per multi-layer adapter
+- Key Result: Proved conditional refusal overwrite on 12B open weights without obliteration
+- Key Result: Target: tiny per-request residual hook inside open serving engines
+- Repository / Reference: Active research milestone (v2 interpretability roadmap) — https://github.com/pulseandthread
+
+### 3. Thread (Continuity) — Reversible Learning & Persistence
+
+#### Living Weights v1 (Removable Rank-32 Sidecar) [PUBLISHED]
+- Summary: CPU-trained removable rank-32 sidecar applied before final norm: teaches a frozen served model novel facts while preserving exact base rollback when the file is removed.
+- Key Result: Invented-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed
+- Key Result: Byte-identical upstream parity when sidecar removed
+- Key Result: Openly documented limit: post-final-layer site cannot overrule skeptical <think>
+- Repository / Reference: pulseandthread/living-learner (MIT) — https://github.com/pulseandthread/living-learner
+
+#### Mid-Layer Sparse KV (Living Weights v2 Design) [ACTIVE RESEARCH]
+- Summary: Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.
+- Key Result: Solves multi-sidecar cross-talk observed in dense final-site tests
+- Key Result: Enables learned facts to participate inside chain-of-thought reasoning
+- Key Result: Designed for per-request reversible loading with explicit consent gates
+- Repository / Reference: Next milestone extending pulseandthread/living-learner — https://github.com/pulseandthread/living-learner
+
+#### MSA Memory Study (Learned Retrieval & Limits) [PUBLISHED]
+- Summary: Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.
+- Key Result: Proved frozen random key projectors destroy semantic structure (v1 collapse)
+- Key Result: v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs
+- Key Result: Zero-training raw LLM hidden states outperformed 384-d sentence-transformers
+- Repository / Reference: pulseandthread/msa-experiment (Apache-2.0) — https://github.com/pulseandthread/msa-experiment
+
+### 4. Pulse (Senses & State) — Autonomic Loops & Native Audio
+
+#### Dual-Ear Hearing (Whisper + Dasheng-0.6B) [PUBLISHED]
+- Summary: Gated dual-encoder audio alignment on a single 32 GB consumer GPU fusing speech precision (Whisper) with environmental & paralinguistic audio understanding (Dasheng-0.6B) on 100% public data.
+- Key Result: 3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50
+- Key Result: 93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA
+- Key Result: Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech
+- Repository / Reference: pulseandthread/dual-ear-hearing (MIT) — https://github.com/pulseandthread/dual-ear-hearing
+
+#### Autonomic Protocol (Involuntary State Layer) [ACTIVE RESEARCH]
+- Summary: Clean-room, model-agnostic body server holding bounded, event-driven internal states with natural decay, discrete physical sensor inputs (ESP32), and pluggable reflex arcs (startle, comfort, fatigue).
+- Key Result: Involuntariness lives outside the model (server-held thresholds)
+- Key Result: Event-driven updates with zero background polling cost
+- Key Result: Configurable sensation encoding & instant reset safety rails
+- Repository / Reference: Clean-room public spec in design — https://github.com/pulseandthread
+
+#### Local Vision & Edge (Multimodal + Edge Nodes) [ACTIVE RESEARCH]
+- Summary: Low-cost local vision sidecars, 360-degree panoramic JEPA exploration, and open microcontroller desk-node interfaces for real-world sensory grounding.
+- Key Result: Native local multimodal serving with zero cloud offload
+- Key Result: Tracking 360-JEPA ray-aligned panoramic adaptation (<10 GiB VRAM)
+- Key Result: Board-agnostic ESP32 edge sensing
+- Repository / Reference: Active multimodal research track — https://github.com/pulseandthread
+
+### 5. Local Infra & Eval — Engines, Benchmarks & Gates
+
+#### Atlas / SparkGLM Fork (Custom CUDA/Rust Engine) [PUBLISHED]
+- Summary: Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.
+- Key Result: 15/15 token-exact parity with upstream when hooks disabled
+- Key Result: Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache
+- Key Result: AGPL-3.0 open source on GitHub
+- Repository / Reference: pulseandthread/atlas & pulseandthread/sparkglm (AGPL-3.0) — https://github.com/pulseandthread/sparkglm
+
+#### Kolibri-1 on Spark (European Model Bench) [PUBLISHED]
+- Summary: Reproducible vLLM serving recipe and measured TTFT, decode speed, and concurrency numbers for Aleph Alpha's Kolibri-1 running locally on a single DGX Spark.
+- Key Result: Benchmarks a sovereign European open-weights model on compact hardware
+- Key Result: Documents exact serving flags, latency, and concurrency trade-offs
+- Key Result: MIT open source on GitHub
+- Repository / Reference: pulseandthread/kolibri-1-dgx-spark (MIT) — https://github.com/pulseandthread/kolibri-1-dgx-spark
+
+#### Open Eval & Audits (Promotion Gates & Probes) [PUBLISHED]
+- Summary: Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn stance probes, long-context drift gates, and transparent negative-result writeups.
+- Key Result: Strict apples-to-apples controls (incl. null-splice controls)
+- Key Result: Independent oracle checks against bit-exact reference decoders
+- Key Result: Zero benchmark cherry-picking
+- Repository / Reference: pulseandthread/living-learner (measurement reports) — https://github.com/pulseandthread/living-learner
