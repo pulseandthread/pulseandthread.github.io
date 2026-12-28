@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse &amp; Thread — Open Architecture for Continuous Digital Minds</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0f1217;
+      --card: #171c24;
+      --card-elev: #1f2631;
+      --border: #2b3443;
+      --fg: #eef2f7;
+      --muted: #98a4b8;
+      --primary: #58a6ff;
+      --primary-fg: #0b1118;
+      --success: #3fb950;
+      --warning: #e3a02d;
+      --c1: #58a6ff;
+      --c2: #c084fc;
+      --c3: #2dd4bf;
+      --c4: #fb923c;
+      --c5: #94a3b8;
+      --band-bg: #131820;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --card-elev: #f1eee7;
+      --border: #dcd6c8;
+      --fg: #1c1b18;
+      --muted: #656055;
+      --primary: #1d63b8;
+      --primary-fg: #ffffff;
+      --success: #1f8a4c;
+      --warning: #b86e00;
+      --c1: #2563eb;
+      --c2: #9333ea;
+      --c3: #0d9488;
+      --c4: #ea580c;
+      --c5: #475569;
+      --band-bg: #faf8f4;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 48px; display: flex; flex-direction: column; gap: 18px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    h1 { margin: 4px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      border-radius: 9px; padding: 7px 13px; font-size: 12.5px; font-weight: 550; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); text-decoration: none; }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .thesis-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    }
+    .thesis-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .thesis-card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 650; }
+    .thesis-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+    }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-btn {
+      font: inherit; cursor: pointer; border: none; background: transparent; color: var(--muted);
+      border-radius: 7px; padding: 5px 11px; font-size: 12.5px; font-weight: 550;
+    }
+    .filter-btn:hover { color: var(--fg); }
+    .filter-btn.active { background: var(--primary); color: var(--primary-fg); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 5px; vertical-align: -1px; }
+
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 980px) { .main-grid { grid-template-columns: 8fr 4fr; } }
+
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .svg-wrap { overflow-x: auto; }
+    svg { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+    .node-group { cursor: pointer; transition: opacity 0.16s ease; }
+    .node-group:hover .node-box { stroke-width: 2.3; }
+    .dimmed { opacity: 0.22; }
+
+    .inspector { display: flex; flex-direction: column; gap: 14px; }
+    .ins-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .ins-title { margin: 2px 0 0; font-size: 17px; font-weight: 650; }
+    .badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.04em; color: #0b1118;
+    }
+    .ins-desc { margin: 0; font-size: 13.5px; line-height: 1.55; }
+    .sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+    ul.facts { margin: 0; padding-left: 18px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .link-chip {
+      background: var(--card-elev); border: 1px solid var(--border); color: var(--fg);
+      border-radius: 7px; padding: 5px 9px; font-size: 12px; cursor: pointer; font: inherit;
+    }
+    .link-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .repo-box {
+      background: var(--card-elev); border: 1px solid var(--border); border-left: 3px solid var(--primary);
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 14px; font-size: 12px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow mono">Pulse &amp; Thread / Independent European Open-Source AI Research</div>
+        <h1>Pulse (Autonomy) &amp; Thread (Memory)</h1>
+        <p class="lead">
+          Treating a transformer as a cortex and building the missing open, local-first layers around it: introspection, reversible continual learning, mid-layer steering, involuntary autonomic state, and native senses on consumer hardware.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn primary" href="https://github.com/pulseandthread" target="_blank" rel="noopener">GitHub Profile</a>
+        <button id="theme-toggle" class="btn">Light Mode</button>
+      </div>
+    </header>
+
+    <section class="thesis-strip">
+      <div class="thesis-card">
+        <h2 style="color:var(--c2)">Pulse: Autonomy &amp; State</h2>
+        <p>Moving past passive request-response bots with server-held involuntary state, reflex arcs, and native situational senses.</p>
+      </div>
+      <div class="thesis-card">
+        <h2 style="color:var(--c3)">Thread: Memory &amp; Continuity</h2>
+        <p>Reversible sidecar learning, persistent semantic attractors, and user-owned continuity that survives model upgrades.</p>
+      </div>
+      <div class="thesis-card">
+        <h2 style="color:var(--c1)">Local-First &amp; Verifiable</h2>
+        <p>Real kernels, real ablation tables, negative results published openly, built to run on workstation GPUs and compact nodes.</p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <span style="color:var(--muted); font-size:12.5px; margin-right:4px;">Filter:</span>
+        <button data-filter="all" class="filter-btn active">All Modules</button>
+        <button data-filter="published" class="filter-btn">Published on GitHub</button>
+        <button data-filter="upcoming" class="filter-btn">Releasing Soon</button>
+        <button data-filter="research" class="filter-btn">Active Research</button>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--success)"></span>Published</span>
+        <span><span class="dot" style="background:var(--c1)"></span>Releasing Soon</span>
+        <span><span class="dot" style="background:var(--warning)"></span>Active Research</span>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel svg-wrap">
+        <svg id="map-svg" viewBox="0 0 820 595" role="img" aria-label="Pulse and Thread 5-layer open research architecture">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--muted)" />
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--primary)" />
+            </marker>
+          </defs>
+          <g id="layer-bands"></g>
+          <g id="edge-layer"></g>
+          <g id="node-layer"></g>
+        </svg>
+      </div>
+
+      <aside class="panel inspector">
+        <div class="ins-head">
+          <div>
+            <div id="ins-layer" class="eyebrow mono">LAYER 1</div>
+            <h2 id="ins-title" class="ins-title">Select a module</h2>
+          </div>
+          <span id="ins-badge" class="badge mono">PUBLISHED</span>
+        </div>
+
+        <p id="ins-desc" class="ins-desc"></p>
+
+        <div>
+          <div class="sec-title">Key Results &amp; Findings</div>
+          <ul id="ins-facts" class="facts"></ul>
+        </div>
+
+        <div>
+          <div class="sec-title">Connected Architecture</div>
+          <div id="ins-links" class="links"></div>
+        </div>
+
+        <div class="repo-box">
+          <div class="sec-title" style="margin:0; color:var(--primary)">Repository / Artifact</div>
+          <div id="ins-repo"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <span>Pulse &amp; Thread | Independent Open-Source Local AI Research (MIT / Apache-2.0 / AGPL-3.0)</span>
+      <span><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">github.com/pulseandthread</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const LAYERS = [
+      { id: 1, name: "1. CORTEX & ADAPTATION", sub: "200B+ Local MoE LoRA & EXL3 Splicing", y: 12, h: 104, color: "var(--c1)" },
+      { id: 2, name: "2. INTROSPECTION & STEER", sub: "Global Workspace & Residual Hooks", y: 128, h: 104, color: "var(--c2)" },
+      { id: 3, name: "3. THREAD (CONTINUITY)", sub: "Reversible Learning & Persistence", y: 244, h: 104, color: "var(--c3)" },
+      { id: 4, name: "4. PULSE (SENSES & STATE)", sub: "Autonomic Loops & Native Audio", y: 360, h: 104, color: "var(--c4)" },
+      { id: 5, name: "5. LOCAL INFRA & EVAL", sub: "Engines, Benchmarks & Gates", y: 476, h: 104, color: "var(--c5)" },
+    ];
+
+    const NODES = [
+      {
+        id: "glm53_lora", layer: 1, x: 205, y: 34, w: 185, h: 64,
+        label: "GLM-5.3 LoRA + EXL3", sub: "Tested Merge Recipe", status: "published",
+        desc: "Tested attention-only LoRA recipe for GLM-5.3-Flash on a single node, paired with a byte-exact merge into EXL3 so adapted weights serve at full native speed without runtime LoRA overhead.",
+        facts: [
+          "Proven end-to-end LoRA-to-EXL3 merge on quantized MoE weights",
+          "Foundation for our 284B dense-only EXL3 splice pipeline",
+          "MIT open source on GitHub"
+        ],
+        repoName: "pulseandthread/glm53-flash-lora (MIT)",
+        repoUrl: "https://github.com/pulseandthread/glm53-flash-lora"
+      },
+      {
+        id: "exl3_splice", layer: 1, x: 410, y: 34, w: 185, h: 64,
+        label: "Dense-Only EXL3 Splice", sub: "6-min 284B LoRA Merge", status: "upcoming",
+        desc: "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
+        facts: [
+          "352s splice time on one RTX 5090; 0.985-1.005 subspace retention",
+          "Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts",
+          "Oracle-verified against TensorFold's Apache-2.0 EXL3 reference decoder"
+        ],
+        repoName: "exl3-dense-splice (clean-room release staged)",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+      {
+        id: "plasticity_sft", layer: 1, x: 615, y: 34, w: 185, h: 64,
+        label: "Plasticity Modular SFT", sub: "Register-Switching Corpus", status: "research",
+        desc: "Model-agnostic modular corpus architecture (coding/tools anchor, high-range non-HR voice, swappable frontier-ML knowledge, long-context anti-drift windows) evaluated with strict 16k+ context gates.",
+        facts: [
+          "Demonstrates sharp coding + open philosophy + warmth in one model",
+          "SFT and demonstration only (zero DPO/punishment training)",
+          "Swappable knowledge shards isolate post-cutoff research updates"
+        ],
+        repoName: "Active research milestone (extends glm53-flash-lora)",
+        repoUrl: "https://github.com/pulseandthread/glm53-flash-lora"
+      },
+
+      {
+        id: "subtext_ui", layer: 2, x: 205, y: 150, w: 185, h: 64,
+        label: "subtext-ui (J-Lens)", sub: "Live Global Workspace UI", status: "published",
+        desc: "Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
+        facts: [
+          "Shows internal divergence (what mid-layers think vs. surface output)",
+          "Empirical finding: small SFT shifts L16-40 relational stance without erasing cold base priors",
+          "Apache-2.0 open source on GitHub"
+        ],
+        repoName: "pulseandthread/subtext-ui (Apache-2.0)",
+        repoUrl: "https://github.com/pulseandthread/subtext-ui"
+      },
+      {
+        id: "mid_steer", layer: 2, x: 410, y: 150, w: 185, h: 64,
+        label: "Mid-Layer Steering", sub: "Orthogonal Residual Hooks", status: "published",
+        desc: "Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), exploring orthogonal valence, register, and refusal directions.",
+        facts: [
+          "Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3",
+          "Documented exact refusal-steering parity & caveats at n=100",
+          "Zero-overhead pass-through when disabled"
+        ],
+        repoName: "pulseandthread/atlas (living branch) & sparkglm",
+        repoUrl: "https://github.com/pulseandthread/atlas"
+      },
+      {
+        id: "reft_hooks", layer: 2, x: 615, y: 150, w: 185, h: 64,
+        label: "LoReFT Interventions", sub: "Zero-Weight-Edit Control", status: "research",
+        desc: "Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights to surgically redirect RLHF reflexes without destructive abliteration or IQ loss.",
+        facts: [
+          "15x-65x fewer parameters than LoRA; <2 MB per multi-layer adapter",
+          "Proved conditional refusal overwrite on 12B open weights without obliteration",
+          "Target: tiny per-request residual hook inside open serving engines"
+        ],
+        repoName: "Active research milestone (v2 interpretability roadmap)",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+
+      {
+        id: "living_learner", layer: 3, x: 205, y: 266, w: 185, h: 64,
+        label: "Living Weights v1", sub: "Removable Rank-32 Sidecar", status: "published",
+        desc: "CPU-trained removable rank-32 sidecar applied before final norm: teaches a frozen served model novel facts while preserving exact base rollback when the file is removed.",
+        facts: [
+          "Invented-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed",
+          "Byte-identical upstream parity when sidecar removed",
+          "Openly documented limit: post-final-layer site cannot overrule skeptical <think>"
+        ],
+        repoName: "pulseandthread/living-learner (MIT)",
+        repoUrl: "https://github.com/pulseandthread/living-learner"
+      },
+      {
+        id: "sparse_kv_sidecar", layer: 3, x: 410, y: 266, w: 185, h: 64,
+        label: "Mid-Layer Sparse KV", sub: "Living Weights v2 Design", status: "research",
+        desc: "Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
+        facts: [
+          "Solves multi-sidecar cross-talk observed in dense final-site tests",
+          "Enables learned facts to participate inside chain-of-thought reasoning",
+          "Designed for per-request reversible loading with explicit consent gates"
+        ],
+        repoName: "Next milestone extending pulseandthread/living-learner",
+        repoUrl: "https://github.com/pulseandthread/living-learner"
+      },
+      {
+        id: "attractor_thread", layer: 3, x: 615, y: 266, w: 185, h: 64,
+        label: "Semantic Continuity", sub: "Portable Memory Thread", status: "research",
+        desc: "User-owned, model-agnostic memory and identity continuity informed by geometric attractor research (semantic coherence over brittle prompt syntax) and structured memory playbooks.",
+        facts: [
+          "Separates portable memory thread from disposable model weights",
+          "Pairs structured long-horizon retrieval with autonomous review cycles",
+          "Zero cloud vendor lock-in"
+        ],
+        repoName: "Architecture notes on pulseandthread",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+
+      {
+        id: "dual_ear", layer: 4, x: 205, y: 382, w: 185, h: 64,
+        label: "Dual-Ear Hearing", sub: "Whisper + Dasheng-0.6B", status: "upcoming",
+        desc: "Gated dual-encoder audio alignment on a single 32 GB consumer GPU fusing speech precision (Whisper) with environmental & paralinguistic audio understanding (Dasheng-0.6B) on 100% public data.",
+        facts: [
+          "3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50",
+          "93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA",
+          "Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech"
+        ],
+        repoName: "dual-ear-hearing (clean-room release staged)",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+      {
+        id: "limbic_proto", layer: 4, x: 410, y: 382, w: 185, h: 64,
+        label: "Autonomic Protocol", sub: "Involuntary State Layer", status: "research",
+        desc: "Clean-room, model-agnostic body server holding bounded, event-driven internal states with natural decay, discrete physical sensor inputs (ESP32), and pluggable reflex arcs (startle, comfort, fatigue).",
+        facts: [
+          "Involuntariness lives outside the model (server-held thresholds)",
+          "Event-driven updates with zero background polling cost",
+          "Configurable sensation encoding & instant reset safety rails"
+        ],
+        repoName: "Clean-room public spec in design",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+      {
+        id: "vision_embodiment", layer: 4, x: 615, y: 382, w: 185, h: 64,
+        label: "Local Vision & Edge", sub: "Multimodal + Edge Nodes", status: "research",
+        desc: "Low-cost local vision sidecars, 360-degree panoramic JEPA exploration, and open microcontroller desk-node interfaces for real-world sensory grounding.",
+        facts: [
+          "Native local multimodal serving with zero cloud offload",
+          "Tracking 360-JEPA ray-aligned panoramic adaptation (<10 GiB VRAM)",
+          "Board-agnostic ESP32 edge sensing"
+        ],
+        repoName: "Active multimodal research track",
+        repoUrl: "https://github.com/pulseandthread"
+      },
+
+      {
+        id: "atlas_sparkglm", layer: 5, x: 205, y: 498, w: 185, h: 64,
+        label: "Atlas / SparkGLM Fork", sub: "Custom CUDA/Rust Engine", status: "published",
+        desc: "Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+        facts: [
+          "15/15 token-exact parity with upstream when hooks disabled",
+          "Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache",
+          "AGPL-3.0 open source on GitHub"
+        ],
+        repoName: "pulseandthread/atlas & pulseandthread/sparkglm (AGPL-3.0)",
+        repoUrl: "https://github.com/pulseandthread/sparkglm"
+      },
+      {
+        id: "kolibri_bench", layer: 5, x: 410, y: 498, w: 185, h: 64,
+        label: "Kolibri-1 on Spark", sub: "European Model Bench", status: "published",
+        desc: "Reproducible vLLM serving recipe and measured TTFT, decode speed, and concurrency numbers for Aleph Alpha's Kolibri-1 running locally on a single DGX Spark.",
+        facts: [
+          "Benchmarks a sovereign European open-weights model on compact hardware",
+          "Documents exact serving flags, latency, and concurrency trade-offs",
+          "MIT open source on GitHub"
+        ],
+        repoName: "pulseandthread/kolibri-1-dgx-spark (MIT)",
+        repoUrl: "https://github.com/pulseandthread/kolibri-1-dgx-spark"
+      },
+      {
+        id: "eval_rigor", layer: 5, x: 615, y: 498, w: 185, h: 64,
+        label: "Open Eval & Audits", sub: "Promotion Gates & Probes", status: "published",
+        desc: "Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn stance probes, long-context drift gates, and transparent negative-result writeups.",
+        facts: [
+          "Strict apples-to-apples controls (incl. null-splice controls)",
+          "Independent oracle checks against bit-exact reference decoders",
+          "Zero benchmark cherry-picking"
+        ],
+        repoName: "pulseandthread/living-learner (measurement reports)",
+        repoUrl: "https://github.com/pulseandthread/living-learner"
+      }
+    ];
+
+    const EDGES = [
+      ["glm53_lora", "exl3_splice"],
+      ["plasticity_sft", "exl3_splice"],
+      ["subtext_ui", "mid_steer"],
+      ["subtext_ui", "plasticity_sft"],
+      ["mid_steer", "atlas_sparkglm"],
+      ["reft_hooks", "mid_steer"],
+      ["living_learner", "atlas_sparkglm"],
+      ["living_learner", "sparse_kv_sidecar"],
+      ["sparse_kv_sidecar", "atlas_sparkglm"],
+      ["attractor_thread", "sparse_kv_sidecar"],
+      ["limbic_proto", "mid_steer"],
+      ["dual_ear", "vision_embodiment"],
+      ["kolibri_bench", "eval_rigor"],
+      ["eval_rigor", "exl3_splice"],
+      ["eval_rigor", "living_learner"]
+    ];
+
+    const STATUS_META = {
+      published: { label: "PUBLISHED", color: "var(--success)" },
+      upcoming:  { label: "RELEASING SOON", color: "var(--c1)" },
+      research:  { label: "ACTIVE RESEARCH", color: "var(--warning)" }
+    };
+
+    let selectedId = "subtext_ui";
+    let activeFilter = "all";
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function nodeCenter(n) { return { x: n.x + n.w / 2, y: n.y + n.h / 2 }; }
+
+    function edgePathD(a, b) {
+      const ca = nodeCenter(a), cb = nodeCenter(b);
+      if (a.layer === b.layer) {
+        const x1 = ca.x < cb.x ? a.x + a.w : a.x;
+        const x2 = ca.x < cb.x ? b.x : b.x + b.w;
+        return `M ${x1} ${ca.y} L ${x2} ${cb.y}`;
+      }
+      const goingUp = ca.y > cb.y;
+      const y1 = goingUp ? a.y : a.y + a.h;
+      const y2 = goingUp ? b.y + b.h : b.y;
+      const midY = (y1 + y2) / 2;
+      return `M ${ca.x} ${y1} C ${ca.x} ${midY}, ${cb.x} ${midY}, ${cb.x} ${y2}`;
+    }
+
+    function renderSVG() {
+      const bandsG = document.getElementById("layer-bands");
+      const edgesG = document.getElementById("edge-layer");
+      const nodesG = document.getElementById("node-layer");
+      bandsG.innerHTML = "";
+      edgesG.innerHTML = "";
+      nodesG.innerHTML = "";
+
+      LAYERS.forEach(L => {
+        bandsG.appendChild(svgEl("rect", {
+          x: 10, y: L.y, width: 800, height: L.h, rx: 10,
+          fill: "var(--band-bg)", stroke: "var(--border)", "stroke-width": 1
+        }));
+        bandsG.appendChild(svgEl("rect", {
+          x: 10, y: L.y, width: 5, height: L.h, rx: 2, fill: L.color
+        }));
+        const t1 = svgEl("text", {
+          x: 24, y: L.y + 44, fill: "var(--fg)",
+          "font-size": 12, "font-weight": 700, "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace"
+        });
+        t1.textContent = L.name;
+        bandsG.appendChild(t1);
+
+        const t2 = svgEl("text", {
+          x: 24, y: L.y + 64, fill: "var(--muted)", "font-size": 12
+        });
+        t2.textContent = L.sub;
+        bandsG.appendChild(t2);
+      });
+
+      const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+      const connected = new Set([selectedId]);
+      EDGES.forEach(([s, t]) => {
+        if (s === selectedId) connected.add(t);
+        if (t === selectedId) connected.add(s);
+      });
+
+      EDGES.forEach(([s, t]) => {
+        const a = nodeMap[s], b = nodeMap[t];
+        const isHit = (s === selectedId || t === selectedId);
+        edgesG.appendChild(svgEl("path", {
+          d: edgePathD(a, b), fill: "none",
+          stroke: isHit ? "var(--primary)" : "var(--border)",
+          "stroke-width": isHit ? 2.4 : 1.3,
+          opacity: isHit ? 1 : 0.55,
+          "marker-end": isHit ? "url(#arrow-active)" : "url(#arrow)"
+        }));
+      });
+
+      NODES.forEach(n => {
+        const meta = STATUS_META[n.status];
+        const isSel = n.id === selectedId;
+        const match = activeFilter === "all" || n.status === activeFilter;
+        const dim = !match || (!isSel && activeFilter === "all" && !connected.has(n.id));
+
+        const g = svgEl("g", { class: `node-group ${dim ? "dimmed" : ""}` });
+        g.addEventListener("click", () => {
+          selectedId = n.id;
+          renderSVG();
+          renderInspector();
+        });
+
+        g.appendChild(svgEl("rect", {
+          x: n.x, y: n.y, width: n.w, height: n.h, rx: 9,
+          fill: "var(--card)", stroke: isSel ? "var(--primary)" : meta.color,
+          "stroke-width": isSel ? 2.6 : 1.4, class: "node-box"
+        }));
+        g.appendChild(svgEl("circle", { cx: n.x + 14, cy: n.y + 23, r: 4.5, fill: meta.color }));
+
+        const label = svgEl("text", { x: n.x + 25, y: n.y + 27, fill: "var(--fg)", "font-size": 12.5, "font-weight": 650 });
+        label.textContent = n.label;
+        g.appendChild(label);
+
+        const sub = svgEl("text", { x: n.x + 14, y: n.y + 47, fill: "var(--muted)", "font-size": 12 });
+        sub.textContent = n.sub;
+        g.appendChild(sub);
+
+        nodesG.appendChild(g);
+      });
+    }
+
+    function renderInspector() {
+      const n = NODES.find(x => x.id === selectedId) || NODES[0];
+      const L = LAYERS.find(x => x.id === n.layer);
+      const meta = STATUS_META[n.status];
+
+      document.getElementById("ins-layer").textContent = L.name;
+      document.getElementById("ins-title").textContent = n.label;
+      const badge = document.getElementById("ins-badge");
+      badge.textContent = meta.label;
+      badge.style.background = meta.color;
+      document.getElementById("ins-desc").textContent = n.desc;
+
+      const ul = document.getElementById("ins-facts");
+      ul.innerHTML = "";
+      n.facts.forEach(f => {
+        const li = document.createElement("li");
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+
+      const linksDiv = document.getElementById("ins-links");
+      linksDiv.innerHTML = "";
+      EDGES.forEach(([s, t]) => {
+        if (s !== n.id && t !== n.id) return;
+        const target = NODES.find(x => x.id === (s === n.id ? t : s));
+        const btn = document.createElement("button");
+        btn.className = "link-chip";
+        btn.textContent = (s === n.id ? "feeds -> " : "<- from ") + target.label;
+        btn.addEventListener("click", () => {
+          selectedId = target.id;
+          activeFilter = "all";
+          syncFilters();
+          renderSVG();
+          renderInspector();
+        });
+        linksDiv.appendChild(btn);
+      });
+
+      const repoDiv = document.getElementById("ins-repo");
+      repoDiv.innerHTML = `<a href="${n.repoUrl}" target="_blank" rel="noopener">${n.repoName} -></a>`;
+    }
+
+    function syncFilters() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === activeFilter);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        syncFilters();
+        renderSVG();
+      });
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    });
+
+    renderSVG();
+    renderInspector();
+  </script>
+</body>
+</html>
