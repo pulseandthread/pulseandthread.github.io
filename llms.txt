@@ -17,7 +17,7 @@
 
 - [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time Jacobian-lens workspace monitor & activation steering UI.
 - [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars with verified zero hallucination bleed and byte-identical rollback.
-- [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU (+5.0 pts MMLU-Pro, +1.6+ pts MATH-500; built on ExLlamaV3 MIT and TensorFold Apache-2.0).
+- [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU, verified with --scale 0.0 null-splice control (MATH-500 0.940 -> 0.952 -> 0.948, MMLU-Pro 0.736 -> 0.764 -> 0.786, IFEval inst_loose 0.965 -> 0.960 -> 0.940; built on ExLlamaV3 MIT and TensorFold Apache-2.0).
 - [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT): Gated dual-encoder audio adapter (Whisper-large-v3-turbo + Dasheng-0.6B + r=32 Qwen4 LoRA) on 100% public data (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 81.7% blind ambient QA).
 - [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
 - [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
@@ -38,8 +38,8 @@
 #### Dense-Only EXL3 Splice (6-min 284B LoRA Merge) [PUBLISHED]
 - Summary: Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.
 - Key Result: 352s splice time on one RTX 5090; 0.985-1.005 subspace retention
-- Key Result: Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts
-- Key Result: Oracle-verified against TensorFold's Apache-2.0 EXL3 reference decoder
+- Key Result: 3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786
+- Key Result: --scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -> 0.960)
 - Repository / Reference: pulseandthread/exl3-dense-splice (Apache-2.0) — https://github.com/pulseandthread/exl3-dense-splice
 
 #### Modular SFT & Drift Gates (Multi-Register Corpus) [ACTIVE RESEARCH]

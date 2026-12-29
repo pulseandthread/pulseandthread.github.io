@@ -404,8 +404,8 @@
               <p>Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.</p>
               <ul>
                 <li>352s splice time on one RTX 5090; 0.985-1.005 subspace retention</li>
-                <li>Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts</li>
-                <li>Oracle-verified against TensorFold&#x27;s Apache-2.0 EXL3 reference decoder</li>
+                <li>3-way 2.25 bpw control (base -&gt; null-splice -&gt; LoRA): MATH-500 0.940 -&gt; 0.952 -&gt; 0.948; MMLU-Pro 0.736 -&gt; 0.764 -&gt; 0.786</li>
+                <li>--scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -&gt; 0.960)</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/exl3-dense-splice" target="_blank" rel="noopener">pulseandthread/exl3-dense-splice (Apache-2.0) -&gt;</a></p>
             </article>
@@ -685,8 +685,8 @@
             "desc": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
             "facts": [
                   "352s splice time on one RTX 5090; 0.985-1.005 subspace retention",
-                  "Apples-to-apples 2.25 bpw bench: MMLU-Pro +5.0 pts, MATH-500 +1.6+ pts",
-                  "Oracle-verified against TensorFold's Apache-2.0 EXL3 reference decoder"
+                  "3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786",
+                  "--scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -> 0.960)"
             ],
             "repoName": "pulseandthread/exl3-dense-splice (Apache-2.0)",
             "repoUrl": "https://github.com/pulseandthread/exl3-dense-splice"
