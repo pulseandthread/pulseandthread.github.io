@@ -18,7 +18,7 @@
 - [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time Jacobian-lens workspace monitor & activation steering UI.
 - [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars with verified zero hallucination bleed and byte-identical rollback.
 - [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU (+5.0 pts MMLU-Pro, +1.6+ pts MATH-500; built on ExLlamaV3 MIT and TensorFold Apache-2.0).
-- [dual-ear-hearing](https://github.com/pulseandthread/dual-ear-hearing) (MIT): Gated dual-encoder audio adapter (Whisper-large-v3-turbo + Dasheng-0.6B + r=32 Qwen4 LoRA) on 100% public data (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 81.7% blind ambient QA).
+- [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT): Gated dual-encoder audio adapter (Whisper-large-v3-turbo + Dasheng-0.6B + r=32 Qwen4 LoRA) on 100% public data (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 81.7% blind ambient QA).
 - [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
 - [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
 - [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Custom CUDA/Rust serving forks on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
@@ -102,7 +102,7 @@
 - Key Result: 3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50
 - Key Result: 93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA
 - Key Result: Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech
-- Repository / Reference: pulseandthread/dual-ear-hearing (MIT) — https://github.com/pulseandthread/dual-ear-hearing
+- Repository / Reference: pulseandthread/dual-encoder-audio (MIT) — https://github.com/pulseandthread/dual-encoder-audio
 
 #### State-Tracking Middleware (Event-Driven Runtime Layer) [ACTIVE RESEARCH]
 - Summary: Model-agnostic server-side state-tracking middleware holding bounded, event-driven runtime variables with exponential decay, external sensor hooks (ESP32), and deterministic rule-based triggers.
