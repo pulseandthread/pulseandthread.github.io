@@ -62,15 +62,15 @@
     },
     {
       "@type": "SoftwareSourceCode",
-      "name": "Living Weights v1",
-      "description": "CPU-trained removable rank-32 residual sidecar applied before final norm: injects novel facts into a frozen served model while preserving byte-identical base rollback when the file is removed.",
+      "name": "Removable Sidecar v1 (Adapting Ash Hart's Living Weights)",
+      "description": "CPU-trained removable rank-32 residual sidecar adapting Ash Hart's TensorFold Sliding Weights / Living Weights concept (ashhart/TensorFold) and Chad Hurley's sidecar layout (PRs #574/#575): applied before final norm with byte-identical base rollback when removed.",
       "codeRepository": "https://github.com/pulseandthread/living-learner",
       "creativeWorkStatus": "PUBLISHED"
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "Mid-Layer Sparse KV",
-      "description": "Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
+      "description": "Next-generation removable sidecar experiment extending our adaptation of Ash Hart's Living Weights concept from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
       "codeRepository": "https://github.com/pulseandthread/living-learner",
       "creativeWorkStatus": "ACTIVE RESEARCH"
     },
@@ -105,7 +105,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Atlas / SparkGLM Fork",
-      "description": "Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+      "description": "Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt & Jason McCartney, built on Azeez's Atlas-Inf/atlas; AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
       "codeRepository": "https://github.com/pulseandthread/sparkglm",
       "creativeWorkStatus": "PUBLISHED"
     },
@@ -475,23 +475,23 @@
           <div class="index-cards">
             <article class="index-card">
               <div class="index-card-head">
-                <h3>Living Weights v1 <span class="index-card-sub">(Removable Rank-32 Sidecar)</span></h3>
+                <h3>Removable Sidecar v1 <span class="index-card-sub">(Adapting Ash Hart&#x27;s Living Weights)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>CPU-trained removable rank-32 residual sidecar applied before final norm: injects novel facts into a frozen served model while preserving byte-identical base rollback when the file is removed.</p>
+              <p>CPU-trained removable rank-32 residual sidecar adapting Ash Hart&#x27;s TensorFold &quot;Sliding Weights&quot; / Living Weights concept (ashhart/TensorFold) and Chad Hurley&#x27;s sidecar layout (PRs #574/#575): applied before final norm with byte-identical base rollback when removed.</p>
               <ul>
-                <li>Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed</li>
-                <li>Byte-identical upstream parity when sidecar removed</li>
+                <li>Underlying Living Weights concept &amp; self-check guard originated by Ash Hart; sidecar layout by Chad Hurley</li>
+                <li>Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed; byte-identical rollback</li>
                 <li>Openly documented limit: post-final-layer site cannot overrule skeptical &lt;think&gt;</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/living-learner" target="_blank" rel="noopener">pulseandthread/living-learner (MIT) -&gt;</a></p>
             </article>
             <article class="index-card">
               <div class="index-card-head">
-                <h3>Mid-Layer Sparse KV <span class="index-card-sub">(Living Weights v2 Design)</span></h3>
+                <h3>Mid-Layer Sparse KV <span class="index-card-sub">(Sidecar v2 Design)</span></h3>
                 <span class="index-status mono">ACTIVE RESEARCH</span>
               </div>
-              <p>Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.</p>
+              <p>Next-generation removable sidecar experiment extending our adaptation of Ash Hart&#x27;s Living Weights concept from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.</p>
               <ul>
                 <li>Targets multi-sidecar cross-talk observed in dense final-site tests</li>
                 <li>Enables injected facts to participate inside chain-of-thought reasoning</li>
@@ -566,7 +566,7 @@
                 <h3>Atlas / SparkGLM Fork <span class="index-card-sub">(Fork of Enntity/atlas &amp; sparkglm)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.</p>
+              <p>Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt &amp; Jason McCartney, built on Azeez&#x27;s Atlas-Inf/atlas; AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.</p>
               <ul>
                 <li>15/15 token-exact parity with upstream when hooks disabled</li>
                 <li>Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache</li>
@@ -776,13 +776,13 @@
             "y": 266,
             "w": 185,
             "h": 64,
-            "label": "Living Weights v1",
-            "sub": "Removable Rank-32 Sidecar",
+            "label": "Removable Sidecar v1",
+            "sub": "Ash Hart's Living Weights",
             "status": "published",
-            "desc": "CPU-trained removable rank-32 residual sidecar applied before final norm: injects novel facts into a frozen served model while preserving byte-identical base rollback when the file is removed.",
+            "desc": "CPU-trained removable rank-32 residual sidecar adapting Ash Hart's TensorFold Sliding Weights / Living Weights concept (ashhart/TensorFold) and Chad Hurley's sidecar layout (PRs #574/#575): applied before final norm with byte-identical rollback when removed.",
             "facts": [
-                  "Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed",
-                  "Byte-identical upstream parity when sidecar removed",
+                  "Underlying Living Weights concept & self-check guard originated by Ash Hart; sidecar layout by Chad Hurley",
+                  "Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed; byte-identical rollback",
                   "Openly documented limit: post-final-layer site cannot overrule skeptical <think>"
             ],
             "repoName": "pulseandthread/living-learner (MIT)",
@@ -796,9 +796,9 @@
             "w": 185,
             "h": 64,
             "label": "Mid-Layer Sparse KV",
-            "sub": "Living Weights v2 Design",
+            "sub": "Sidecar v2 Design",
             "status": "research",
-            "desc": "Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
+            "desc": "Next-generation removable sidecar experiment extending our adaptation of Ash Hart's Living Weights concept from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.",
             "facts": [
                   "Targets multi-sidecar cross-talk observed in dense final-site tests",
                   "Enables injected facts to participate inside chain-of-thought reasoning",
@@ -893,7 +893,7 @@
             "label": "Atlas / SparkGLM Fork",
             "sub": "Fork of Enntity/atlas",
             "status": "published",
-            "desc": "Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+            "desc": "Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt & Jason McCartney, built on Azeez's Atlas-Inf/atlas; AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
             "facts": [
                   "15/15 token-exact parity with upstream when hooks disabled",
                   "Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache",

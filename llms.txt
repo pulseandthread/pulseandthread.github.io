@@ -17,12 +17,12 @@
 ## Published Repositories (9 Open-Source Projects + Hugging Face Weights)
 
 - [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist) with live per-layer decoding and activation steering controls.
-- [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars (0/12 fake-fact bleed and 0/16 history bleed on synthetic-fact tests, with byte-identical rollback when removed).
+- [living-learner](https://github.com/pulseandthread/living-learner) (MIT): Removable rank-32 residual sidecar learner adapting Ash Hart's TensorFold "Sliding Weights" / Living Weights concept (github.com/ashhart/TensorFold) and Chad Hurley's sidecar layout (PRs #574/#575): 0/12 fake-fact bleed and 0/16 history bleed on synthetic-fact tests, with byte-identical rollback when removed.
 - [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU using ExLlamaV3 (Turboderp, MIT) and verified against TensorFold's reference decoder (Apache-2.0), with --scale 0.0 null-splice control (MATH-500 0.940 -> 0.952 -> 0.948, MMLU-Pro 0.736 -> 0.764 -> 0.786 [within ~1 sigma on n=280], IFEval inst_loose 0.965 -> 0.960 -> 0.940).
 - [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT code; [HF Stage 5 Qwen4 weights](https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en) CC-BY-NC-4.0): Gated dual-encoder audio alignment adapting SALMONN (Tang et al., ICLR 2024) with Whisper-large-v3-turbo + Dasheng-0.6B on public corpora: Stage 5 Qwen4 (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA) plus controlled 2-arm Gemma 4 12B ablation (14.86% vs. 28.04% noisy-BG WER, +7 pts ESC-50; honest gate-damping diagnosis).
 - [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
 - [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
-- [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Forks of upstream Enntity/atlas and Enntity/sparkglm on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
+- [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt & Jason McCartney, built on Azeez's Atlas-Inf/atlas) on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
 - [kolibri-1-dgx-spark](https://github.com/pulseandthread/kolibri-1-dgx-spark) (MIT): Reproducible vLLM recipe and latency/throughput benchmarks for Aleph Alpha's Kolibri-1 on one DGX Spark.
 
 ## Complete 5-Layer Architecture Index (All 15 Modules)
@@ -75,15 +75,15 @@
 
 ### 3. CONTINUAL LEARNING — Reversible Sidecars & Semantic Retrieval
 
-#### Living Weights v1 (Removable Rank-32 Sidecar) [PUBLISHED]
-- Summary: CPU-trained removable rank-32 residual sidecar applied before final norm: injects novel facts into a frozen served model while preserving byte-identical base rollback when the file is removed.
-- Key Result: Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed
-- Key Result: Byte-identical upstream parity when sidecar removed
+#### Removable Sidecar v1 (Adapting Ash Hart's Living Weights) [PUBLISHED]
+- Summary: CPU-trained removable rank-32 residual sidecar adapting Ash Hart's TensorFold "Sliding Weights" / Living Weights concept (ashhart/TensorFold) and Chad Hurley's sidecar layout (PRs #574/#575): applied before final norm with byte-identical base rollback when removed.
+- Key Result: Underlying Living Weights concept & self-check guard originated by Ash Hart; sidecar layout by Chad Hurley
+- Key Result: Synthetic-fact test (Obsidian Escapement): 0/12 fake-fact bleed, 0/16 history bleed; byte-identical rollback
 - Key Result: Openly documented limit: post-final-layer site cannot overrule skeptical <think>
 - Repository / Reference: pulseandthread/living-learner (MIT) — https://github.com/pulseandthread/living-learner
 
-#### Mid-Layer Sparse KV (Living Weights v2 Design) [ACTIVE RESEARCH]
-- Summary: Next-generation continual learning sidecar moving from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.
+#### Mid-Layer Sparse KV (Sidecar v2 Design) [ACTIVE RESEARCH]
+- Summary: Next-generation removable sidecar experiment extending our adaptation of Ash Hart's Living Weights concept from dense final-norm updates to mid-layer sparse gated key-value units (ReLU/SiLU(xK - b)V) trained with contrast negatives.
 - Key Result: Targets multi-sidecar cross-talk observed in dense final-site tests
 - Key Result: Enables injected facts to participate inside chain-of-thought reasoning
 - Key Result: Designed for per-request reversible loading with explicit gating
@@ -122,7 +122,7 @@
 ### 5. ENGINES & BENCHMARKS — Custom CUDA Forks, Serving & Eval Gates
 
 #### Atlas / SparkGLM Fork (Fork of Enntity/atlas & sparkglm) [PUBLISHED]
-- Summary: Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.
+- Summary: Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt & Jason McCartney, built on Azeez's Atlas-Inf/atlas; AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.
 - Key Result: 15/15 token-exact parity with upstream when hooks disabled
 - Key Result: Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache
 - Key Result: AGPL-3.0 open source on GitHub (upstream credit preserved)
