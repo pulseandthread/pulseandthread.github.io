@@ -12,14 +12,14 @@
 
 - **Pulse (Runtime & Multimodal):** Event-driven agent loops, server-side state-tracking middleware, and dual-encoder audio/multimodal adapters.
 - **Thread (Memory & Adaptation):** Reversible continual learning sidecars, quantized MoE LoRA splicing, and local semantic retrieval studies.
-- **Local-First & Verifiable:** Custom CUDA kernels, oracle-verified round-trip math, reproducible held-out benchmarks with raw JSONs, explicit upstream attribution, and honest negative-result reports.
+- **Local-First & Verifiable:** Custom CUDA kernels, oracle-verified round-trip math, held-out benchmarks with raw JSONs, explicit upstream attribution, and negative-result reports.
 
 ## Published Repositories (9 Open-Source Projects + Hugging Face Weights)
 
 - [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist) with live per-layer decoding and activation steering controls.
 - [living-learner](https://github.com/pulseandthread/living-learner) (MIT): Removable rank-32 residual sidecar learner adapting Ash Hart's TensorFold "Sliding Weights" / Living Weights concept (github.com/ashhart/TensorFold) and Chad Hurley's sidecar layout (PRs #574/#575): 0/12 fake-fact bleed and 0/16 history bleed on synthetic-fact tests, with byte-identical rollback when removed.
 - [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU using ExLlamaV3 (Turboderp, MIT) and verified against TensorFold's reference decoder (Apache-2.0), with --scale 0.0 null-splice control (MATH-500 0.940 -> 0.952 -> 0.948, MMLU-Pro 0.736 -> 0.764 -> 0.786 [within ~1 sigma on n=280], IFEval inst_loose 0.965 -> 0.960 -> 0.940).
-- [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT code; [HF Stage 5 Qwen4 weights](https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en) CC-BY-NC-4.0): Gated dual-encoder audio alignment adapting SALMONN (Tang et al., ICLR 2024) with Whisper-large-v3-turbo + Dasheng-0.6B on public corpora: Stage 5 Qwen4 (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA) plus controlled 2-arm Gemma 4 12B ablation (14.86% vs. 28.04% noisy-BG WER, +7 pts ESC-50; honest gate-damping diagnosis).
+- [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT code; [HF Stage 5 Qwen4 weights](https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en) CC-BY-NC-4.0): Gated dual-encoder audio alignment adapting SALMONN (Tang et al., ICLR 2024) with Whisper-large-v3-turbo + Dasheng-0.6B on public corpora: Stage 5 Qwen4 (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA) plus controlled 2-arm Gemma 4 12B ablation (14.86% vs. 28.04% noisy-BG WER, +7 pts ESC-50; gate-damping diagnosis).
 - [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
 - [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
 - [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Forks of Enntity/atlas and Enntity/sparkglm (Reiner Schmidt & Jason McCartney, built on Azeez's Atlas-Inf/atlas) on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
@@ -62,7 +62,7 @@
 #### Mid-Layer Steering (Orthogonal Residual Hooks) [PUBLISHED]
 - Summary: Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.
 - Key Result: Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3
-- Key Result: Documented exact refusal-steering parity & caveats at n=100
+- Key Result: Documented refusal-steering parity & limits at n=100
 - Key Result: Zero-overhead pass-through when disabled
 - Repository / Reference: pulseandthread/atlas (living branch) & sparkglm — https://github.com/pulseandthread/atlas
 
@@ -102,7 +102,7 @@
 - Summary: Gated dual-encoder audio alignment (adapting SALMONN, Tang et al., ICLR 2024) fusing Whisper-large-v3-turbo with Dasheng-0.6B on public corpora on one 32 GB GPU, plus a controlled 2-arm ablation on encoder-free Gemma 4 12B Unified.
 - Key Result: Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA; gate opens 9.3x wider on ESC-50 vs. clean speech
 - Key Result: Controlled Gemma 4 12B 2-arm ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER from 28.04% to 14.86% and lifts ESC-50 (+7 pts), Expresso (+5 pts), and Ambient QA (2x perfect 2/2)
-- Key Result: Raw JSONs + honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 12B gate over-damping)
+- Key Result: Raw JSONs + failure notes published (direct-reply tie with Gemma 4 E4B; v2 12B gate over-damping)
 - Repository / Reference: pulseandthread/dual-encoder-audio (MIT) & https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en
 
 #### State-Tracking Middleware (Event-Driven Runtime Layer) [ACTIVE RESEARCH]
@@ -139,5 +139,5 @@
 - Summary: Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn behavioral probes, long-context drift gates, raw evaluation JSONs, and transparent negative-result writeups.
 - Key Result: Strict apples-to-apples controls (incl. --scale 0.0 null-splice and 2-arm ablations)
 - Key Result: Independent oracle checks against bit-exact reference decoders
-- Key Result: Honest reporting of sample sizes, judge methods, and negative results
+- Key Result: Publishes sample sizes, judge methods, and negative results alongside headline metrics
 - Repository / Reference: pulseandthread/living-learner (measurement reports) — https://github.com/pulseandthread/living-learner

@@ -450,7 +450,7 @@
               <p>Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.</p>
               <ul>
                 <li>Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3</li>
-                <li>Documented exact refusal-steering parity &amp; caveats at n=100</li>
+                <li>Documented refusal-steering parity &amp; limits at n=100</li>
                 <li>Zero-overhead pass-through when disabled</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/atlas" target="_blank" rel="noopener">pulseandthread/atlas (living branch) &amp; sparkglm -&gt;</a></p>
@@ -526,7 +526,7 @@
               <ul>
                 <li>Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA; gate opens 9.3x wider on ESC-50 vs. clean speech</li>
                 <li>Controlled Gemma 4 12B ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER 28.04% -&gt; 14.86% and lifts ESC-50 (+7 pts), Expresso (+5 pts), Ambient QA (2x perfect 2/2)</li>
-                <li>Raw eval JSONs &amp; honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)</li>
+                <li>Raw eval JSONs &amp; failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/dual-encoder-audio" target="_blank" rel="noopener">pulseandthread/dual-encoder-audio (MIT) -&gt;</a> &middot; <a href="https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en" target="_blank" rel="noopener">HF Weights (CC-BY-NC-4.0) -&gt;</a></p>
             </article>
@@ -744,7 +744,7 @@
             "desc": "Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.",
             "facts": [
                   "Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3",
-                  "Documented exact refusal-steering parity & caveats at n=100",
+                  "Documented refusal-steering parity & limits at n=100",
                   "Zero-overhead pass-through when disabled"
             ],
             "repoName": "pulseandthread/atlas (living branch) & sparkglm",
@@ -840,7 +840,7 @@
             "facts": [
                   "Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged ambient QA; gate opens 9.3x wider on ESC-50",
                   "Controlled Gemma 4 12B ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER 28.04% -> 14.86%, lifts ESC-50 (+7 pts), Expresso (+5 pts), Ambient QA (2x perfect 2/2)",
-                  "Raw eval JSONs & honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)"
+                  "Raw eval JSONs & failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)"
             ],
             "repoName": "pulseandthread/dual-encoder-audio (MIT) + HF Weights",
             "repoUrl": "https://github.com/pulseandthread/dual-encoder-audio"
