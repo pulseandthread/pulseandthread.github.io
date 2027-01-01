@@ -4,18 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pulse &amp; Thread — Open Infrastructure for Stateful Local AI &amp; Multimodal Inference</title>
-  <meta name="description" content="Pulse &amp; Thread: Independent European open-source research on stateful local AI systems — interpretability (subtext-ui), reversible continual learning (living-learner), 284B EXL3 LoRA splicing (exl3-dense-splice), and dual-encoder audio alignment (dual-encoder-audio)." />
+  <meta name="description" content="Pulse &amp; Thread: Independent home-lab project sharing open-source local AI experiments, raw benchmark logs, and code — interpretability (subtext-ui), reversible continual learning (living-learner), 284B EXL3 LoRA splicing (exl3-dense-splice), and dual-encoder audio alignment (dual-encoder-audio)." />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable architecture spec" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ResearchOrganization",
+  "@type": "Project",
   "name": "Pulse & Thread",
   "url": "https://pulseandthread.github.io",
   "sameAs": [
-    "https://github.com/pulseandthread"
+    "https://github.com/pulseandthread",
+    "https://huggingface.co/Pulseandthread"
   ],
-  "description": "Independent European open-source research building local-first infrastructure for stateful AI systems: mechanistic interpretability, reversible continual learning, dense-only EXL3 LoRA splicing, mid-layer steering, and dual-encoder audio adapters.",
+  "description": "Independent local-AI home-lab project publishing experimental code, raw benchmark logs, and failure notes for open-weight models: interpretability, reversible continual learning, dense-only EXL3 LoRA splicing, mid-layer steering, and dual-encoder audio adapters.",
   "hasPart": [
     {
       "@type": "SoftwareSourceCode",
@@ -27,7 +28,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Dense-Only EXL3 Splice",
-      "description": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
+      "description": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 (Turboderp, MIT) on one 32 GB GPU, verified against TensorFold's reference decoder (Apache-2.0).",
       "codeRepository": "https://github.com/pulseandthread/exl3-dense-splice",
       "creativeWorkStatus": "PUBLISHED"
     },
@@ -41,21 +42,21 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "subtext-ui (J-Lens)",
-      "description": "Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
+      "description": "Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist): decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
       "codeRepository": "https://github.com/pulseandthread/subtext-ui",
       "creativeWorkStatus": "PUBLISHED"
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "Mid-Layer Steering",
-      "description": "Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.",
+      "description": "Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.",
       "codeRepository": "https://github.com/pulseandthread/atlas",
       "creativeWorkStatus": "PUBLISHED"
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "LoReFT Interventions",
-      "description": "Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights for surgical behavior control without full weight modification or capability regression.",
+      "description": "Evaluating low-rank linear representation interventions (LoReFT, Wu et al., 2024, Stanford: h <- h + R^T(Wh + b - Rh)) on frozen open weights for surgical behavior control without modifying base weights.",
       "codeRepository": "https://github.com/pulseandthread",
       "creativeWorkStatus": "ACTIVE RESEARCH"
     },
@@ -76,14 +77,14 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "MSA Memory Study",
-      "description": "Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
+      "description": "Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
       "codeRepository": "https://github.com/pulseandthread/msa-experiment",
       "creativeWorkStatus": "PUBLISHED"
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "Dual-Encoder Audio",
-      "description": "Gated dual-encoder audio adapter on a single 32 GB consumer GPU fusing speech ASR precision (Whisper-large-v3-turbo) with acoustic & paralinguistic understanding (Dasheng-0.6B) on 100% public data.",
+      "description": "Gated dual-encoder audio alignment (adapting SALMONN, Tang et al., ICLR 2024) fusing Whisper-large-v3-turbo with Dasheng-0.6B on public corpora on one 32 GB GPU, plus a controlled 2-arm ablation on encoder-free Gemma 4 12B Unified.",
       "codeRepository": "https://github.com/pulseandthread/dual-encoder-audio",
       "creativeWorkStatus": "PUBLISHED"
     },
@@ -104,7 +105,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Atlas / SparkGLM Fork",
-      "description": "Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+      "description": "Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
       "codeRepository": "https://github.com/pulseandthread/sparkglm",
       "creativeWorkStatus": "PUBLISHED"
     },
@@ -288,14 +289,15 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="eyebrow mono">Pulse &amp; Thread / Independent European Open-Source AI Research</div>
+        <div class="eyebrow mono">Pulse &amp; Thread / Independent Local-AI Home-Lab Project</div>
         <h1>Open Infrastructure for Stateful Local AI Systems</h1>
         <p class="lead">
-          Building the missing local-first runtime and adaptation layers around open-weight LLMs: mechanistic interpretability, reversible continual learning sidecars, quantized MoE LoRA splicing, mid-layer steering hooks, state-tracking middleware, and dual-encoder audio adapters on consumer and workstation hardware.
+          Experimental local-first runtime, interpretability, and adaptation tools for open-weight LLMs: mechanistic interpretability, reversible continual learning sidecars, quantized MoE LoRA splicing, mid-layer steering hooks, state-tracking middleware, and dual-encoder audio adapters on consumer and workstation hardware.
         </p>
       </div>
       <div class="header-actions">
         <a class="btn primary" href="https://github.com/pulseandthread" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn" href="https://huggingface.co/Pulseandthread" target="_blank" rel="noopener">Hugging Face</a>
         <a class="btn" href="/llms.txt">llms.txt</a>
         <button id="theme-toggle" class="btn">Light Mode</button>
       </div>
@@ -401,10 +403,10 @@
                 <h3>Dense-Only EXL3 Splice <span class="index-card-sub">(6-min 284B LoRA Merge)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.</p>
+              <p>Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 (Turboderp, MIT) on one 32 GB GPU, verified against TensorFold&#x27;s reference decoder (Apache-2.0).</p>
               <ul>
                 <li>352s splice time on one RTX 5090; 0.985-1.005 subspace retention</li>
-                <li>3-way 2.25 bpw control (base -&gt; null-splice -&gt; LoRA): MATH-500 0.940 -&gt; 0.952 -&gt; 0.948; MMLU-Pro 0.736 -&gt; 0.764 -&gt; 0.786</li>
+                <li>3-way 2.25 bpw control (base -&gt; null-splice -&gt; LoRA): MATH-500 0.940 -&gt; 0.952 -&gt; 0.948; MMLU-Pro 0.736 -&gt; 0.764 -&gt; 0.786 (within ~1 sigma on n=280)</li>
                 <li>--scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -&gt; 0.960)</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/exl3-dense-splice" target="_blank" rel="noopener">pulseandthread/exl3-dense-splice (Apache-2.0) -&gt;</a></p>
@@ -417,7 +419,7 @@
               <p>Model-agnostic modular SFT corpus architecture (coding/tools anchor, register-switching dialogue, swappable post-cutoff knowledge shards, and long-context anti-drift windows) evaluated with 16k+ context gates.</p>
               <ul>
                 <li>Balances coding/tool accuracy and conversational range in one adapter</li>
-                <li>Supervised fine-tuning only (no destructive abliteration or DPO)</li>
+                <li>Supervised fine-tuning only (no DPO/push-down training)</li>
                 <li>Swappable knowledge shards isolate post-cutoff research updates</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/glm53-flash-lora" target="_blank" rel="noopener">Active research track (extends glm53-flash-lora) -&gt;</a></p>
@@ -432,7 +434,7 @@
                 <h3>subtext-ui (J-Lens) <span class="index-card-sub">(Live Workspace Monitor)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.</p>
+              <p>Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist): decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.</p>
               <ul>
                 <li>Exposes internal divergence (mid-layer representations vs. surface output)</li>
                 <li>Empirical finding: small SFT shifts L16-40 stance without erasing base priors</li>
@@ -445,7 +447,7 @@
                 <h3>Mid-Layer Steering <span class="index-card-sub">(Orthogonal Residual Hooks)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.</p>
+              <p>Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.</p>
               <ul>
                 <li>Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3</li>
                 <li>Documented exact refusal-steering parity &amp; caveats at n=100</li>
@@ -455,14 +457,14 @@
             </article>
             <article class="index-card">
               <div class="index-card-head">
-                <h3>LoReFT Interventions <span class="index-card-sub">(Zero-Weight-Edit Control)</span></h3>
+                <h3>LoReFT Interventions <span class="index-card-sub">(Evaluating Wu et al., 2024)</span></h3>
                 <span class="index-status mono">ACTIVE RESEARCH</span>
               </div>
-              <p>Low-rank linear representation interventions (h &lt;- h + R^T(Wh + b - Rh)) on frozen base weights for surgical behavior control without full weight modification or capability regression.</p>
+              <p>Evaluating low-rank linear representation interventions (LoReFT, Wu et al., 2024, Stanford: h &lt;- h + R^T(Wh + b - Rh)) on frozen open weights for surgical behavior control without modifying base weights.</p>
               <ul>
-                <li>15x-65x fewer parameters than LoRA; &lt;2 MB per multi-layer adapter</li>
-                <li>Demonstrates conditional intervention on frozen open weights</li>
+                <li>Based on Wu et al. (2024): 15x-65x fewer parameters than LoRA (&lt;2 MB per multi-layer adapter)</li>
                 <li>Target: low-overhead per-request residual hook in open serving engines</li>
+                <li>Evaluated against standard capability and long-context drift gates</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread" target="_blank" rel="noopener">Active research milestone (interpretability roadmap) -&gt;</a></p>
             </article>
@@ -499,12 +501,12 @@
             </article>
             <article class="index-card">
               <div class="index-card-head">
-                <h3>MSA Memory Study <span class="index-card-sub">(Learned Retrieval &amp; Limits)</span></h3>
+                <h3>MSA Memory Study <span class="index-card-sub">(Independent Test of arXiv:2603.23516)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.</p>
+              <p>Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.</p>
               <ul>
-                <li>Proved frozen random key projectors destroy semantic structure (v1 collapse)</li>
+                <li>Observed frozen random key projectors destroying semantic structure (v1 collapse)</li>
                 <li>v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs</li>
                 <li>Zero-training raw LLM hidden states outperformed 384-d sentence-transformers</li>
               </ul>
@@ -520,13 +522,13 @@
                 <h3>Dual-Encoder Audio <span class="index-card-sub">(Whisper + Dasheng-0.6B)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Gated dual-encoder audio adapter on a single 32 GB consumer GPU fusing speech ASR precision (Whisper-large-v3-turbo) with acoustic &amp; paralinguistic understanding (Dasheng-0.6B) on 100% public data.</p>
+              <p>Gated dual-encoder audio alignment (adapting SALMONN, Tang et al., ICLR 2024) fusing Whisper-large-v3-turbo with Dasheng-0.6B on public corpora on one 32 GB GPU, plus a controlled 2-arm ablation on encoder-free Gemma 4 12B Unified.</p>
               <ul>
-                <li>3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50</li>
-                <li>93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA</li>
-                <li>Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech</li>
+                <li>Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA; gate opens 9.3x wider on ESC-50 vs. clean speech</li>
+                <li>Controlled Gemma 4 12B ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER 28.04% -&gt; 14.86% and lifts ESC-50 (+7 pts), Expresso (+5 pts), Ambient QA (2x perfect 2/2)</li>
+                <li>Raw eval JSONs &amp; honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)</li>
               </ul>
-              <p class="index-repo"><a href="https://github.com/pulseandthread/dual-encoder-audio" target="_blank" rel="noopener">pulseandthread/dual-encoder-audio (MIT) -&gt;</a></p>
+              <p class="index-repo"><a href="https://github.com/pulseandthread/dual-encoder-audio" target="_blank" rel="noopener">pulseandthread/dual-encoder-audio (MIT) -&gt;</a> &middot; <a href="https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en" target="_blank" rel="noopener">HF Weights (CC-BY-NC-4.0) -&gt;</a></p>
             </article>
             <article class="index-card">
               <div class="index-card-head">
@@ -561,14 +563,14 @@
           <div class="index-cards">
             <article class="index-card">
               <div class="index-card-head">
-                <h3>Atlas / SparkGLM Fork <span class="index-card-sub">(Custom CUDA/Rust Engine)</span></h3>
+                <h3>Atlas / SparkGLM Fork <span class="index-card-sub">(Fork of Enntity/atlas &amp; sparkglm)</span></h3>
                 <span class="index-status mono">PUBLISHED</span>
               </div>
-              <p>Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.</p>
+              <p>Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.</p>
               <ul>
                 <li>15/15 token-exact parity with upstream when hooks disabled</li>
                 <li>Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache</li>
-                <li>AGPL-3.0 open source on GitHub</li>
+                <li>AGPL-3.0 open source on GitHub (upstream credit preserved)</li>
               </ul>
               <p class="index-repo"><a href="https://github.com/pulseandthread/sparkglm" target="_blank" rel="noopener">pulseandthread/atlas &amp; pulseandthread/sparkglm (AGPL-3.0) -&gt;</a></p>
             </article>
@@ -604,8 +606,8 @@
     </details>
 
     <footer>
-      <span>Pulse &amp; Thread | Independent Open-Source Local AI Research (MIT / Apache-2.0 / AGPL-3.0)</span>
-      <span><a href="/llms.txt">llms.txt (Machine-Readable Spec)</a> &middot; <a href="https://github.com/pulseandthread" target="_blank" rel="noopener">github.com/pulseandthread</a></span>
+      <span>Pulse &amp; Thread | Independent Local-AI Home-Lab Project (Code: MIT / Apache-2.0 / AGPL-3.0; Weights: upstream dataset licenses)</span>
+      <span><a href="/llms.txt">llms.txt</a> &middot; <a href="https://github.com/pulseandthread" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://huggingface.co/Pulseandthread" target="_blank" rel="noopener">Hugging Face</a></span>
     </footer>
   </div>
 
@@ -682,10 +684,10 @@
             "label": "Dense-Only EXL3 Splice",
             "sub": "6-min 284B LoRA Merge",
             "status": "published",
-            "desc": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.",
+            "desc": "Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 (Turboderp, MIT) on one 32 GB GPU, verified against TensorFold's reference decoder (Apache-2.0).",
             "facts": [
                   "352s splice time on one RTX 5090; 0.985-1.005 subspace retention",
-                  "3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786",
+                  "3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786 (within ~1 sigma on n=280)",
                   "--scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -> 0.960)"
             ],
             "repoName": "pulseandthread/exl3-dense-splice (Apache-2.0)",
@@ -704,7 +706,7 @@
             "desc": "Model-agnostic modular SFT corpus architecture (coding/tools anchor, register-switching dialogue, swappable post-cutoff knowledge shards, and long-context anti-drift windows) evaluated with 16k+ context gates.",
             "facts": [
                   "Balances coding/tool accuracy and conversational range in one adapter",
-                  "Supervised fine-tuning only (no destructive abliteration or DPO)",
+                  "Supervised fine-tuning only (no DPO/push-down training)",
                   "Swappable knowledge shards isolate post-cutoff research updates"
             ],
             "repoName": "Active research track (extends glm53-flash-lora)",
@@ -720,7 +722,7 @@
             "label": "subtext-ui (J-Lens)",
             "sub": "Live Workspace Monitor",
             "status": "published",
-            "desc": "Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
+            "desc": "Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist): decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.",
             "facts": [
                   "Exposes internal divergence (mid-layer representations vs. surface output)",
                   "Empirical finding: small SFT shifts L16-40 stance without erasing base priors",
@@ -739,7 +741,7 @@
             "label": "Mid-Layer Steering",
             "sub": "Orthogonal Residual Hooks",
             "status": "published",
-            "desc": "Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.",
+            "desc": "Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.",
             "facts": [
                   "Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3",
                   "Documented exact refusal-steering parity & caveats at n=100",
@@ -756,13 +758,13 @@
             "w": 185,
             "h": 64,
             "label": "LoReFT Interventions",
-            "sub": "Zero-Weight-Edit Control",
+            "sub": "Evaluating Wu et al. (2024)",
             "status": "research",
-            "desc": "Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights for surgical behavior control without full weight modification or capability regression.",
+            "desc": "Evaluating low-rank linear representation interventions (LoReFT, Wu et al., 2024, Stanford: h <- h + R^T(Wh + b - Rh)) on frozen open weights for surgical behavior control without modifying base weights.",
             "facts": [
-                  "15x-65x fewer parameters than LoRA; <2 MB per multi-layer adapter",
-                  "Demonstrates conditional intervention on frozen open weights",
-                  "Target: low-overhead per-request residual hook in open serving engines"
+                  "Based on Wu et al. (2024): 15x-65x fewer parameters than LoRA (<2 MB per multi-layer adapter)",
+                  "Target: low-overhead per-request residual hook in open serving engines",
+                  "Evaluated against standard capability and long-context drift gates"
             ],
             "repoName": "Active research milestone (interpretability roadmap)",
             "repoUrl": "https://github.com/pulseandthread"
@@ -813,11 +815,11 @@
             "w": 185,
             "h": 64,
             "label": "MSA Memory Study",
-            "sub": "Learned Retrieval & Limits",
+            "sub": "Test of arXiv:2603.23516",
             "status": "published",
-            "desc": "Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
+            "desc": "Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.",
             "facts": [
-                  "Proved frozen random key projectors destroy semantic structure (v1 collapse)",
+                  "Observed frozen random key projectors destroying semantic structure (v1 collapse)",
                   "v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs",
                   "Zero-training raw LLM hidden states outperformed 384-d sentence-transformers"
             ],
@@ -834,13 +836,13 @@
             "label": "Dual-Encoder Audio",
             "sub": "Whisper + Dasheng-0.6B",
             "status": "published",
-            "desc": "Gated dual-encoder audio adapter on a single 32 GB consumer GPU fusing speech ASR precision (Whisper-large-v3-turbo) with acoustic & paralinguistic understanding (Dasheng-0.6B) on 100% public data.",
+            "desc": "Gated dual-encoder audio alignment (adapting SALMONN, Tang et al., ICLR 2024) fusing Whisper-large-v3-turbo with Dasheng-0.6B on public corpora on one 32 GB GPU, plus a controlled 2-arm ablation on encoder-free Gemma 4 12B Unified.",
             "facts": [
-                  "3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50",
-                  "93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA",
-                  "Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech"
+                  "Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged ambient QA; gate opens 9.3x wider on ESC-50",
+                  "Controlled Gemma 4 12B ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER 28.04% -> 14.86%, lifts ESC-50 (+7 pts), Expresso (+5 pts), Ambient QA (2x perfect 2/2)",
+                  "Raw eval JSONs & honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 gate over-damping)"
             ],
-            "repoName": "pulseandthread/dual-encoder-audio (MIT)",
+            "repoName": "pulseandthread/dual-encoder-audio (MIT) + HF Weights",
             "repoUrl": "https://github.com/pulseandthread/dual-encoder-audio"
       },
       {
@@ -889,13 +891,13 @@
             "w": 185,
             "h": 64,
             "label": "Atlas / SparkGLM Fork",
-            "sub": "Custom CUDA/Rust Engine",
+            "sub": "Fork of Enntity/atlas",
             "status": "published",
-            "desc": "Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
+            "desc": "Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.",
             "facts": [
                   "15/15 token-exact parity with upstream when hooks disabled",
                   "Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache",
-                  "AGPL-3.0 open source on GitHub"
+                  "AGPL-3.0 open source on GitHub (upstream credit preserved)"
             ],
             "repoName": "pulseandthread/atlas & pulseandthread/sparkglm (AGPL-3.0)",
             "repoUrl": "https://github.com/pulseandthread/sparkglm"

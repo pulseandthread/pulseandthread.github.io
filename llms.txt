@@ -1,27 +1,28 @@
 # Pulse & Thread
 
-> Independent European open-source research building local-first infrastructure for stateful AI agents and multimodal inference: mechanistic interpretability, reversible continual learning, quantized MoE EXL3 adaptation, mid-layer activation steering, and dual-encoder audio adapters on consumer and workstation hardware (1x RTX 5090 32 GB + 2x NVIDIA DGX Spark GB10).
+> Independent local-AI home-lab project publishing experimental code, raw benchmark logs, and failure notes for open-weight models on home hardware (1x RTX 5090 32 GB + 2x NVIDIA DGX Spark GB10): interpretability, reversible continual learning, quantized MoE EXL3 adaptation, mid-layer steering, and dual-encoder audio adapters.
 
 - GitHub Profile: https://github.com/pulseandthread
+- Hugging Face Weights: https://huggingface.co/Pulseandthread
 - Interactive Architecture Map: https://pulseandthread.github.io
 - Machine-Readable Spec: https://pulseandthread.github.io/llms.txt
-- Licenses: 100% OSI-approved open source (MIT, Apache-2.0, AGPL-3.0)
+- Licenses: Code is 100% OSI-approved open source (MIT, Apache-2.0, AGPL-3.0); released model weights follow upstream dataset licenses where required (e.g., CC-BY-NC-4.0 for audio adapters)
 
 ## Core Focus Areas
 
 - **Pulse (Runtime & Multimodal):** Event-driven agent loops, server-side state-tracking middleware, and dual-encoder audio/multimodal adapters.
-- **Thread (Memory & Adaptation):** Reversible continual learning sidecars, quantized MoE LoRA splicing, and local semantic retrieval.
-- **Local-First & Verifiable:** Custom CUDA kernels, oracle-verified round-trip math, reproducible held-out benchmarks, explicit upstream attribution, and honest negative-result reports.
+- **Thread (Memory & Adaptation):** Reversible continual learning sidecars, quantized MoE LoRA splicing, and local semantic retrieval studies.
+- **Local-First & Verifiable:** Custom CUDA kernels, oracle-verified round-trip math, reproducible held-out benchmarks with raw JSONs, explicit upstream attribution, and honest negative-result reports.
 
-## Published Repositories (9 Open-Source Projects)
+## Published Repositories (9 Open-Source Projects + Hugging Face Weights)
 
-- [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time Jacobian-lens workspace monitor & activation steering UI.
-- [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars with verified zero hallucination bleed and byte-identical rollback.
-- [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU, verified with --scale 0.0 null-splice control (MATH-500 0.940 -> 0.952 -> 0.948, MMLU-Pro 0.736 -> 0.764 -> 0.786, IFEval inst_loose 0.965 -> 0.960 -> 0.940; built on ExLlamaV3 MIT and TensorFold Apache-2.0).
-- [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT): Gated dual-encoder audio adapter (Whisper-large-v3-turbo + Dasheng-0.6B + r=32 Qwen4 LoRA) on 100% public data (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 81.7% blind ambient QA).
+- [subtext-ui](https://github.com/pulseandthread/subtext-ui) (Apache-2.0): Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist) with live per-layer decoding and activation steering controls.
+- [living-learner](https://github.com/pulseandthread/living-learner) (MIT): CPU-trained, removable rank-32 residual sidecars (0/12 fake-fact bleed and 0/16 history bleed on synthetic-fact tests, with byte-identical rollback when removed).
+- [exl3-dense-splice](https://github.com/pulseandthread/exl3-dense-splice) (Apache-2.0): 6-minute dense-only EXL3 LoRA splicing for 284B MoE packs on one 32 GB GPU using ExLlamaV3 (Turboderp, MIT) and verified against TensorFold's reference decoder (Apache-2.0), with --scale 0.0 null-splice control (MATH-500 0.940 -> 0.952 -> 0.948, MMLU-Pro 0.736 -> 0.764 -> 0.786 [within ~1 sigma on n=280], IFEval inst_loose 0.965 -> 0.960 -> 0.940).
+- [dual-encoder-audio](https://github.com/pulseandthread/dual-encoder-audio) (MIT code; [HF Stage 5 Qwen4 weights](https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en) CC-BY-NC-4.0): Gated dual-encoder audio alignment adapting SALMONN (Tang et al., ICLR 2024) with Whisper-large-v3-turbo + Dasheng-0.6B on public corpora: Stage 5 Qwen4 (3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA) plus controlled 2-arm Gemma 4 12B ablation (14.86% vs. 28.04% noisy-BG WER, +7 pts ESC-50; honest gate-damping diagnosis).
 - [glm53-flash-lora](https://github.com/pulseandthread/glm53-flash-lora) (MIT): Attention-only LoRA recipe for GLM-5.3-Flash + byte-exact EXL3 merge.
-- [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
-- [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Custom CUDA/Rust serving forks on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
+- [msa-experiment](https://github.com/pulseandthread/msa-experiment) (Apache-2.0): Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B (v1 projection collapse, v2 overfitting, zero-training raw hidden-state baseline).
+- [atlas](https://github.com/pulseandthread/atlas) & [sparkglm](https://github.com/pulseandthread/sparkglm) (`living` branch, AGPL-3.0): Forks of upstream Enntity/atlas and Enntity/sparkglm on dual DGX Sparks adding `living_site.cu` residual sidecars, hidden-state streaming, and mid-layer steering hooks.
 - [kolibri-1-dgx-spark](https://github.com/pulseandthread/kolibri-1-dgx-spark) (MIT): Reproducible vLLM recipe and latency/throughput benchmarks for Aleph Alpha's Kolibri-1 on one DGX Spark.
 
 ## Complete 5-Layer Architecture Index (All 15 Modules)
@@ -36,40 +37,40 @@
 - Repository / Reference: pulseandthread/glm53-flash-lora (MIT) — https://github.com/pulseandthread/glm53-flash-lora
 
 #### Dense-Only EXL3 Splice (6-min 284B LoRA Merge) [PUBLISHED]
-- Summary: Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 on one 32 GB GPU.
+- Summary: Decodes only the 280 high-bit dense attention and shared-expert matrices (0.93% of weights, zero routed experts touched), adds an FP32 LoRA delta, and re-encodes via ExLlamaV3 (Turboderp, MIT) on one 32 GB GPU, verified against TensorFold's reference decoder (Apache-2.0).
 - Key Result: 352s splice time on one RTX 5090; 0.985-1.005 subspace retention
-- Key Result: 3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786
+- Key Result: 3-way 2.25 bpw control (base -> null-splice -> LoRA): MATH-500 0.940 -> 0.952 -> 0.948; MMLU-Pro 0.736 -> 0.764 -> 0.786 (within ~1 sigma on n=280)
 - Key Result: --scale 0.0 null-splice proves zero re-quantization collapse (IFEval inst_loose 0.965 -> 0.960)
 - Repository / Reference: pulseandthread/exl3-dense-splice (Apache-2.0) — https://github.com/pulseandthread/exl3-dense-splice
 
 #### Modular SFT & Drift Gates (Multi-Register Corpus) [ACTIVE RESEARCH]
 - Summary: Model-agnostic modular SFT corpus architecture (coding/tools anchor, register-switching dialogue, swappable post-cutoff knowledge shards, and long-context anti-drift windows) evaluated with 16k+ context gates.
 - Key Result: Balances coding/tool accuracy and conversational range in one adapter
-- Key Result: Supervised fine-tuning only (no destructive abliteration or DPO)
+- Key Result: Supervised fine-tuning only (no DPO/push-down training)
 - Key Result: Swappable knowledge shards isolate post-cutoff research updates
 - Repository / Reference: Active research track (extends glm53-flash-lora) — https://github.com/pulseandthread/glm53-flash-lora
 
 ### 2. INTERPRETABILITY — Logit Lens, Workspace & Steering Hooks
 
 #### subtext-ui (J-Lens) (Live Workspace Monitor) [PUBLISHED]
-- Summary: Real-time interpretability monitor implementing the Jacobian Lens: decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.
+- Summary: Real-time interpretability UI built on Jacobian Lens (Apache-2.0) and Logit Lens (nostalgebraist): decodes hidden states at every layer into vocabulary concepts as tokens generate, with full layer x token divergence heatmaps.
 - Key Result: Exposes internal divergence (mid-layer representations vs. surface output)
 - Key Result: Empirical finding: small SFT shifts L16-40 stance without erasing base priors
 - Key Result: Apache-2.0 open source on GitHub
 - Repository / Reference: pulseandthread/subtext-ui (Apache-2.0) — https://github.com/pulseandthread/subtext-ui
 
 #### Mid-Layer Steering (Orthogonal Residual Hooks) [PUBLISHED]
-- Summary: Inference-time residual-stream steering hook integrated into custom CUDA/Rust serving (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.
+- Summary: Inference-time residual-stream steering hook integrated into our forks of Enntity/atlas and Enntity/sparkglm (token-exact at dose 0), measuring orthogonal valence, register, and refusal directions.
 - Key Result: Measured valence vs. register cosine 0.12 at L22/45 on GLM-5.3
 - Key Result: Documented exact refusal-steering parity & caveats at n=100
 - Key Result: Zero-overhead pass-through when disabled
 - Repository / Reference: pulseandthread/atlas (living branch) & sparkglm — https://github.com/pulseandthread/atlas
 
-#### LoReFT Interventions (Zero-Weight-Edit Control) [ACTIVE RESEARCH]
-- Summary: Low-rank linear representation interventions (h <- h + R^T(Wh + b - Rh)) on frozen base weights for surgical behavior control without full weight modification or capability regression.
-- Key Result: 15x-65x fewer parameters than LoRA; <2 MB per multi-layer adapter
-- Key Result: Demonstrates conditional intervention on frozen open weights
+#### LoReFT Interventions (Evaluating Wu et al., 2024) [ACTIVE RESEARCH]
+- Summary: Evaluating low-rank linear representation interventions (LoReFT, Wu et al., 2024, Stanford: h <- h + R^T(Wh + b - Rh)) on frozen open weights for surgical behavior control without modifying base weights.
+- Key Result: Based on Wu et al. (2024): 15x-65x fewer parameters than LoRA (<2 MB per multi-layer adapter)
 - Key Result: Target: low-overhead per-request residual hook in open serving engines
+- Key Result: Evaluated against standard capability and long-context drift gates
 - Repository / Reference: Active research milestone (interpretability roadmap) — https://github.com/pulseandthread
 
 ### 3. CONTINUAL LEARNING — Reversible Sidecars & Semantic Retrieval
@@ -88,9 +89,9 @@
 - Key Result: Designed for per-request reversible loading with explicit gating
 - Repository / Reference: Next milestone extending pulseandthread/living-learner — https://github.com/pulseandthread/living-learner
 
-#### MSA Memory Study (Learned Retrieval & Limits) [PUBLISHED]
-- Summary: Empirical study of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.
-- Key Result: Proved frozen random key projectors destroy semantic structure (v1 collapse)
+#### MSA Memory Study (Independent Test of arXiv:2603.23516) [PUBLISHED]
+- Summary: Independent empirical study and stress-test of Memory Sparse Attention (arXiv:2603.23516) on Qwen3-4B across 10K conversational turns (~5M tokens): documents v1 projection collapse, v2 overfitting, and strong zero-training LLM hidden-state retrieval.
+- Key Result: Observed frozen random key projectors destroying semantic structure (v1 collapse)
 - Key Result: v2 gated residual query projectors peaked at ~50% recall@16 before overfitting noisy temporal pairs
 - Key Result: Zero-training raw LLM hidden states outperformed 384-d sentence-transformers
 - Repository / Reference: pulseandthread/msa-experiment (Apache-2.0) — https://github.com/pulseandthread/msa-experiment
@@ -98,11 +99,11 @@
 ### 4. MULTIMODAL & STATE — Audio Adapters & Runtime Middleware
 
 #### Dual-Encoder Audio (Whisper + Dasheng-0.6B) [PUBLISHED]
-- Summary: Gated dual-encoder audio adapter on a single 32 GB consumer GPU fusing speech ASR precision (Whisper-large-v3-turbo) with acoustic & paralinguistic understanding (Dasheng-0.6B) on 100% public data.
-- Key Result: 3.42% EN test.clean WER | 76.0% unseen 50-class ESC-50
-- Key Result: 93.3% VocalSound | 70.0% RAVDESS emotion | 81.7% blind ambient QA
-- Key Result: Per-frame residual gate opens 9.3x wider on ambient scenes vs. clean speech
-- Repository / Reference: pulseandthread/dual-encoder-audio (MIT) — https://github.com/pulseandthread/dual-encoder-audio
+- Summary: Gated dual-encoder audio alignment (adapting SALMONN, Tang et al., ICLR 2024) fusing Whisper-large-v3-turbo with Dasheng-0.6B on public corpora on one 32 GB GPU, plus a controlled 2-arm ablation on encoder-free Gemma 4 12B Unified.
+- Key Result: Stage 5 Qwen4 (HF weights CC-BY-NC-4.0): 3.42% EN WER, 76.0% ESC-50, 93.3% VocalSound, 70.0% RAVDESS, 1.02/2 LLM-judged blind ambient QA; gate opens 9.3x wider on ESC-50 vs. clean speech
+- Key Result: Controlled Gemma 4 12B 2-arm ablation (13.8k subset, 0 mixed train clips): +25 Hz Dasheng cuts noisy-BG WER from 28.04% to 14.86% and lifts ESC-50 (+7 pts), Expresso (+5 pts), and Ambient QA (2x perfect 2/2)
+- Key Result: Raw JSONs + honest failure notes published (direct-reply tie with Gemma 4 E4B; v2 12B gate over-damping)
+- Repository / Reference: pulseandthread/dual-encoder-audio (MIT) & https://huggingface.co/Pulseandthread/dual-encoder-audio-qwen4-35b-a3b-en
 
 #### State-Tracking Middleware (Event-Driven Runtime Layer) [ACTIVE RESEARCH]
 - Summary: Model-agnostic server-side state-tracking middleware holding bounded, event-driven runtime variables with exponential decay, external sensor hooks (ESP32), and deterministic rule-based triggers.
@@ -120,11 +121,11 @@
 
 ### 5. ENGINES & BENCHMARKS — Custom CUDA Forks, Serving & Eval Gates
 
-#### Atlas / SparkGLM Fork (Custom CUDA/Rust Engine) [PUBLISHED]
-- Summary: Open-source inference fork adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.
+#### Atlas / SparkGLM Fork (Fork of Enntity/atlas & sparkglm) [PUBLISHED]
+- Summary: Forks of upstream Enntity/atlas and Enntity/sparkglm (AGPL-3.0) adding custom GB10 CUDA kernels for removable sidecars (living_site.cu), hidden-state streaming, and live mid-layer steering hooks.
 - Key Result: 15/15 token-exact parity with upstream when hooks disabled
 - Key Result: Dual-DGX-Spark ConnectX-7 serving with bf16 KV cache
-- Key Result: AGPL-3.0 open source on GitHub
+- Key Result: AGPL-3.0 open source on GitHub (upstream credit preserved)
 - Repository / Reference: pulseandthread/atlas & pulseandthread/sparkglm (AGPL-3.0) — https://github.com/pulseandthread/sparkglm
 
 #### Kolibri-1 on Spark (European Model Bench) [PUBLISHED]
@@ -135,8 +136,8 @@
 - Repository / Reference: pulseandthread/kolibri-1-dgx-spark (MIT) — https://github.com/pulseandthread/kolibri-1-dgx-spark
 
 #### Open Eval & Audits (Promotion Gates & Probes) [PUBLISHED]
-- Summary: Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn behavioral probes, long-context drift gates, and transparent negative-result writeups.
-- Key Result: Strict apples-to-apples controls (incl. null-splice controls)
+- Summary: Reproducible evaluation methodology pairing standard reasoning/math/code suites with multi-turn behavioral probes, long-context drift gates, raw evaluation JSONs, and transparent negative-result writeups.
+- Key Result: Strict apples-to-apples controls (incl. --scale 0.0 null-splice and 2-arm ablations)
 - Key Result: Independent oracle checks against bit-exact reference decoders
-- Key Result: Zero benchmark cherry-picking
+- Key Result: Honest reporting of sample sizes, judge methods, and negative results
 - Repository / Reference: pulseandthread/living-learner (measurement reports) — https://github.com/pulseandthread/living-learner
